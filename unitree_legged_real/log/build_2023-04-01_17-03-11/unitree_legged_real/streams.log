@@ -1,0 +1,24 @@
+[0.015s] Invoking command in '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/foxy /usr/bin/cmake --build /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real -- -j8 -l8
+[0.039s] -- Found ament_cmake: 0.9.11 (/opt/ros/foxy/share/ament_cmake/cmake)
+[0.058s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[0.210s] -- Found rclcpp: 2.4.2 (/opt/ros/foxy/share/rclcpp/cmake)
+[0.241s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.243s] -- Found rosidl_adapter: 1.3.0 (/opt/ros/foxy/share/rosidl_adapter/cmake)
+[0.342s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.384s] -- Found rmw_implementation_cmake: 1.0.3 (/opt/ros/foxy/share/rmw_implementation_cmake/cmake)
+[0.385s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.500s] -- Found ros2_unitree_legged_msgs: 0.4.0 (/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/share/ros2_unitree_legged_msgs/cmake)
+[0.506s] -- Found geometry_msgs: 2.0.5 (/opt/ros/foxy/share/geometry_msgs/cmake)
+[0.533s] -- CMAKE_SYSTEM_PROCESSOR: x86_64
+[0.538s] CMake Error at /opt/ros/foxy/share/ament_cmake_target_dependencies/cmake/ament_target_dependencies.cmake:77 (message):
+[0.538s]   ament_target_dependencies() the passed package name 'termios' was not found
+[0.538s]   before
+[0.538s] Call Stack (most recent call first):
+[0.538s]   CMakeLists.txt:53 (ament_target_dependencies)
+[0.538s] 
+[0.538s] 
+[0.539s] -- Configuring incomplete, errors occurred!
+[0.539s] See also "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real/CMakeFiles/CMakeOutput.log".
+[0.539s] See also "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real/CMakeFiles/CMakeError.log".
+[0.544s] make: *** [Makefile:398: cmake_check_build_system] Error 1
+[0.547s] Invoked command in '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/foxy /usr/bin/cmake --build /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real -- -j8 -l8

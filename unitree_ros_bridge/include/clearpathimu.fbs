@@ -1,0 +1,51 @@
+// Example IDL file for our monster's schema.
+
+namespace ROS.Imu;
+
+table Vec3 {
+  v1:double;
+  v2:double;
+  v3:double;
+}
+
+table Vec4 {
+  v1:double;
+  v2:double;
+  v3:double;
+  v4:double;
+}
+
+table Vec9 {
+  v1:double;
+  v2:double;
+  v3:double;
+  v4:double;
+  v5:double;
+  v6:double;
+  v7:double;
+  v8:double;
+  v9:double;
+}
+
+table Stamp{
+  secs:long;
+  nsecs:long;
+}
+
+table Header {
+  seq:long;
+  stamp:Stamp;
+  frame_id:string;
+}
+
+table Imu {
+  header:Header;
+  orientation:Vec4;
+  orientation_covariance:Vec9;
+  angular_velocity:Vec3;
+  angular_velocity_covariance:Vec9;
+  linear_acceleration:Vec3;
+  linear_acceleration_covariance:Vec9;
+}
+
+root_type Imu;

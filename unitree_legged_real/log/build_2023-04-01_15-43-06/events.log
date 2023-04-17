@@ -1,0 +1,166 @@
+[0.000000] (-) TimerEvent: {}
+[0.000104] (unitree_legged_real) JobQueued: {'identifier': 'unitree_legged_real', 'dependencies': OrderedDict()}
+[0.000130] (unitree_legged_real) JobStarted: {'identifier': 'unitree_legged_real'}
+[0.009816] (unitree_legged_real) JobProgress: {'identifier': 'unitree_legged_real', 'progress': 'cmake'}
+[0.010423] (unitree_legged_real) JobProgress: {'identifier': 'unitree_legged_real', 'progress': 'build'}
+[0.011367] (unitree_legged_real) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real', '--', '-j8', '-l8'], 'cwd': '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'luke'), ('SSH_AGENT_PID', '1908'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real/lib:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/x86_64-linux-gnu:/opt/ros/foxy/lib'), ('HOME', '/home/luke'), ('OLDPWD', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/terminator.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MANAGERPID', '1728'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('TERMINATOR_DBUS_NAME', 'net.tenshu.Terminator21a9d5db22c73a993ff0b42f64b396873'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '4150'), ('IM_CONFIG_PHASE', '1'), ('COLCON_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'luke'), ('JOURNAL_STREAM', '8:48679'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'luke'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/foxy/bin:/home/luke/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('SESSION_MANAGER', 'local/luke-ThinkPad-T14-Gen-1:@/tmp/.ICE-unix/1946,unix/luke-ThinkPad-T14-Gen-1:/tmp/.ICE-unix/1946'), ('INVOCATION_ID', 'c4fb260f24404769a1870b03a3cac017'), ('XDG_MENU_PREFIX', 'gnome-'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('TERMINATOR_DBUS_PATH', '/net/tenshu/Terminator2'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs:/opt/ros/foxy'), ('SHELL', '/bin/bash'), ('TERMINATOR_UUID', 'urn:uuid:a4160078-6a04-47f8-aa8e-3941c61cafdd'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/lib/python3.8/site-packages:/opt/ros/foxy/lib/python3.8/site-packages'), ('COLCON', '1'), ('VTE_VERSION', '6003'), ('CMAKE_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs:/opt/ros/foxy')]), 'shell': False}
+[0.052649] (unitree_legged_real) StdoutLine: {'line': b'\x1b[35m\x1b[1mScanning dependencies of target ros2_twist_sub\x1b[0m\n'}
+[0.070673] (unitree_legged_real) StdoutLine: {'line': b'[ 50%] Built target ros2_position_example\n'}
+[0.070908] (unitree_legged_real) StdoutLine: {'line': b'[ 50%] Built target ros2_walk_example\n'}
+[0.073082] (unitree_legged_real) StdoutLine: {'line': b'[ 75%] Built target ros2_udp\n'}
+[0.079827] (unitree_legged_real) StdoutLine: {'line': b'[ 87%] \x1b[32mBuilding CXX object CMakeFiles/ros2_twist_sub.dir/src/ros2_twist_sub.cpp.o\x1b[0m\n'}
+[0.098418] (-) TimerEvent: {}
+[0.198742] (-) TimerEvent: {}
+[0.299051] (-) TimerEvent: {}
+[0.399385] (-) TimerEvent: {}
+[0.499659] (-) TimerEvent: {}
+[0.599984] (-) TimerEvent: {}
+[0.700312] (-) TimerEvent: {}
+[0.800631] (-) TimerEvent: {}
+[0.900958] (-) TimerEvent: {}
+[1.001284] (-) TimerEvent: {}
+[1.101595] (-) TimerEvent: {}
+[1.201922] (-) TimerEvent: {}
+[1.302252] (-) TimerEvent: {}
+[1.402563] (-) TimerEvent: {}
+[1.487699] (unitree_legged_real) StderrLine: {'line': b'In file included from \x1b[01m\x1b[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src/ros2_twist_sub.cpp:7\x1b[m\x1b[K:\n'}
+[1.487896] (unitree_legged_real) StderrLine: {'line': b'\x1b[01m\x1b[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/include/convert.h:304:86:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[K\xe2\x80\x98\x1b[01m\x1b[Kgeometry_msgs::msg::Twist_<std::allocator<void> >::ConstPtr\x1b[m\x1b[K\xe2\x80\x99 is deprecated [\x1b[01;35m\x1b[K-Wdeprecated-declarations\x1b[m\x1b[K]\n'}
+[1.487976] (unitree_legged_real) StderrLine: {'line': b'  304 | UNITREE_LEGGED_SDK::HighCmd rosMsg2Cmd(const geometry_msgs::msg::Twist::ConstPtr &msg\x1b[01;35m\x1b[K)\x1b[m\x1b[K\n'}
+[1.488043] (unitree_legged_real) StderrLine: {'line': b'      |                                                                                      \x1b[01;35m\x1b[K^\x1b[m\x1b[K\n'}
+[1.488107] (unitree_legged_real) StderrLine: {'line': b'In file included from \x1b[01m\x1b[K/opt/ros/foxy/include/geometry_msgs/msg/twist.hpp:7\x1b[m\x1b[K,\n'}
+[1.488169] (unitree_legged_real) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/include/convert.h:20\x1b[m\x1b[K,\n'}
+[1.488231] (unitree_legged_real) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src/ros2_twist_sub.cpp:7\x1b[m\x1b[K:\n'}
+[1.488292] (unitree_legged_real) StderrLine: {'line': b'\x1b[01m\x1b[K/opt/ros/foxy/include/geometry_msgs/msg/detail/twist__struct.hpp:113:5:\x1b[m\x1b[K \x1b[01;36m\x1b[Knote: \x1b[m\x1b[Kdeclared here\n'}
+[1.488359] (unitree_legged_real) StderrLine: {'line': b'  113 |     \x1b[01;36m\x1b[KConstPtr\x1b[m\x1b[K;\n'}
+[1.488421] (unitree_legged_real) StderrLine: {'line': b'      |     \x1b[01;36m\x1b[K^~~~~~~~\x1b[m\x1b[K\n'}
+[1.502712] (-) TimerEvent: {}
+[1.603026] (-) TimerEvent: {}
+[1.703337] (-) TimerEvent: {}
+[1.803646] (-) TimerEvent: {}
+[1.903986] (-) TimerEvent: {}
+[2.004313] (-) TimerEvent: {}
+[2.104626] (-) TimerEvent: {}
+[2.204944] (-) TimerEvent: {}
+[2.305264] (-) TimerEvent: {}
+[2.405583] (-) TimerEvent: {}
+[2.505907] (-) TimerEvent: {}
+[2.606238] (-) TimerEvent: {}
+[2.706547] (-) TimerEvent: {}
+[2.806866] (-) TimerEvent: {}
+[2.907189] (-) TimerEvent: {}
+[3.007502] (-) TimerEvent: {}
+[3.107833] (-) TimerEvent: {}
+[3.208167] (-) TimerEvent: {}
+[3.308511] (-) TimerEvent: {}
+[3.408856] (-) TimerEvent: {}
+[3.509226] (-) TimerEvent: {}
+[3.609609] (-) TimerEvent: {}
+[3.709937] (-) TimerEvent: {}
+[3.810262] (-) TimerEvent: {}
+[3.910569] (-) TimerEvent: {}
+[4.010863] (-) TimerEvent: {}
+[4.111194] (-) TimerEvent: {}
+[4.211515] (-) TimerEvent: {}
+[4.311820] (-) TimerEvent: {}
+[4.412182] (-) TimerEvent: {}
+[4.512494] (-) TimerEvent: {}
+[4.612807] (-) TimerEvent: {}
+[4.713121] (-) TimerEvent: {}
+[4.813467] (-) TimerEvent: {}
+[4.913774] (-) TimerEvent: {}
+[5.014086] (-) TimerEvent: {}
+[5.114404] (-) TimerEvent: {}
+[5.214716] (-) TimerEvent: {}
+[5.315032] (-) TimerEvent: {}
+[5.415337] (-) TimerEvent: {}
+[5.515672] (-) TimerEvent: {}
+[5.615990] (-) TimerEvent: {}
+[5.716281] (-) TimerEvent: {}
+[5.816567] (-) TimerEvent: {}
+[5.916869] (-) TimerEvent: {}
+[6.017186] (-) TimerEvent: {}
+[6.117487] (-) TimerEvent: {}
+[6.217787] (-) TimerEvent: {}
+[6.318091] (-) TimerEvent: {}
+[6.418384] (-) TimerEvent: {}
+[6.518678] (-) TimerEvent: {}
+[6.618980] (-) TimerEvent: {}
+[6.719289] (-) TimerEvent: {}
+[6.819608] (-) TimerEvent: {}
+[6.919910] (-) TimerEvent: {}
+[7.020210] (-) TimerEvent: {}
+[7.120507] (-) TimerEvent: {}
+[7.220805] (-) TimerEvent: {}
+[7.321118] (-) TimerEvent: {}
+[7.421418] (-) TimerEvent: {}
+[7.521719] (-) TimerEvent: {}
+[7.622019] (-) TimerEvent: {}
+[7.722323] (-) TimerEvent: {}
+[7.822618] (-) TimerEvent: {}
+[7.922907] (-) TimerEvent: {}
+[8.023201] (-) TimerEvent: {}
+[8.123495] (-) TimerEvent: {}
+[8.223766] (-) TimerEvent: {}
+[8.324065] (-) TimerEvent: {}
+[8.424366] (-) TimerEvent: {}
+[8.524660] (-) TimerEvent: {}
+[8.624968] (-) TimerEvent: {}
+[8.725266] (-) TimerEvent: {}
+[8.825560] (-) TimerEvent: {}
+[8.925857] (-) TimerEvent: {}
+[9.026160] (-) TimerEvent: {}
+[9.126472] (-) TimerEvent: {}
+[9.226805] (-) TimerEvent: {}
+[9.327124] (-) TimerEvent: {}
+[9.427421] (-) TimerEvent: {}
+[9.527733] (-) TimerEvent: {}
+[9.628043] (-) TimerEvent: {}
+[9.728350] (-) TimerEvent: {}
+[9.828654] (-) TimerEvent: {}
+[9.928963] (-) TimerEvent: {}
+[10.029268] (-) TimerEvent: {}
+[10.129567] (-) TimerEvent: {}
+[10.229873] (-) TimerEvent: {}
+[10.330192] (-) TimerEvent: {}
+[10.430490] (-) TimerEvent: {}
+[10.530806] (-) TimerEvent: {}
+[10.631150] (-) TimerEvent: {}
+[10.731463] (-) TimerEvent: {}
+[10.768293] (unitree_legged_real) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX executable ros2_twist_sub\x1b[0m\n'}
+[10.831628] (-) TimerEvent: {}
+[10.917332] (unitree_legged_real) StdoutLine: {'line': b'[100%] Built target ros2_twist_sub\n'}
+[10.926913] (unitree_legged_real) CommandEnded: {'returncode': 0}
+[10.931732] (-) TimerEvent: {}
+[10.954212] (unitree_legged_real) JobProgress: {'identifier': 'unitree_legged_real', 'progress': 'install'}
+[10.964511] (unitree_legged_real) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real'], 'cwd': '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'luke'), ('SSH_AGENT_PID', '1908'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real/lib:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/x86_64-linux-gnu:/opt/ros/foxy/lib'), ('HOME', '/home/luke'), ('OLDPWD', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/terminator.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MANAGERPID', '1728'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('TERMINATOR_DBUS_NAME', 'net.tenshu.Terminator21a9d5db22c73a993ff0b42f64b396873'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '4150'), ('IM_CONFIG_PHASE', '1'), ('COLCON_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'luke'), ('JOURNAL_STREAM', '8:48679'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'luke'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/foxy/bin:/home/luke/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('SESSION_MANAGER', 'local/luke-ThinkPad-T14-Gen-1:@/tmp/.ICE-unix/1946,unix/luke-ThinkPad-T14-Gen-1:/tmp/.ICE-unix/1946'), ('INVOCATION_ID', 'c4fb260f24404769a1870b03a3cac017'), ('XDG_MENU_PREFIX', 'gnome-'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('TERMINATOR_DBUS_PATH', '/net/tenshu/Terminator2'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs:/opt/ros/foxy'), ('SHELL', '/bin/bash'), ('TERMINATOR_UUID', 'urn:uuid:a4160078-6a04-47f8-aa8e-3941c61cafdd'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/lib/python3.8/site-packages:/opt/ros/foxy/lib/python3.8/site-packages'), ('COLCON', '1'), ('VTE_VERSION', '6003'), ('CMAKE_PREFIX_PATH', '/home/luke/Documents/unitree_ros2_ws/install/unitree_legged_real:/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs:/opt/ros/foxy')]), 'shell': False}
+[10.972370] (unitree_legged_real) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[10.972613] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_twist_sub\n'}
+[10.973369] (unitree_legged_real) StdoutLine: {'line': b'-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_twist_sub" to ""\n'}
+[10.973635] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_udp\n'}
+[10.974058] (unitree_legged_real) StdoutLine: {'line': b'-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_udp" to ""\n'}
+[10.974182] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_walk_example\n'}
+[10.974500] (unitree_legged_real) StdoutLine: {'line': b'-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_walk_example" to ""\n'}
+[10.974608] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_position_example\n'}
+[10.974984] (unitree_legged_real) StdoutLine: {'line': b'-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_position_example" to ""\n'}
+[10.975112] (unitree_legged_real) StdoutLine: {'line': b'-- Up-to-date: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib\n'}
+[10.975187] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/libunitree_legged_sdk_amd64.so\n'}
+[10.979610] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/libunitree_legged_sdk_arm64.so\n'}
+[10.980912] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/package_run_dependencies/unitree_legged_real\n'}
+[10.981189] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/parent_prefix_path/unitree_legged_real\n'}
+[10.981368] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/ament_prefix_path.sh\n'}
+[10.981548] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/ament_prefix_path.dsv\n'}
+[10.981744] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/path.sh\n'}
+[10.981845] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/path.dsv\n'}
+[10.981934] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.bash\n'}
+[10.982026] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.sh\n'}
+[10.982096] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.zsh\n'}
+[10.982176] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.dsv\n'}
+[10.982243] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/package.dsv\n'}
+[10.982324] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/packages/unitree_legged_real\n'}
+[10.982406] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/cmake/unitree_legged_realConfig.cmake\n'}
+[10.982486] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/cmake/unitree_legged_realConfig-version.cmake\n'}
+[10.982557] (unitree_legged_real) StdoutLine: {'line': b'-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/package.xml\n'}
+[10.984048] (unitree_legged_real) CommandEnded: {'returncode': 0}
+[11.031859] (-) TimerEvent: {}
+[11.039581] (unitree_legged_real) JobEnded: {'identifier': 'unitree_legged_real', 'rc': 0}
+[11.040298] (-) EventReactorShutdown: {}

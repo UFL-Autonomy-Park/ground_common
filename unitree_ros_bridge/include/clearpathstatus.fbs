@@ -1,0 +1,40 @@
+// Example IDL file for our monster's schema.
+
+namespace ROS.Status;
+
+table Stamp{
+  secs:long;
+  nsecs:long;
+}
+
+table Duration{
+  sec:int;
+  nsec:int;
+}
+
+table Header {
+  seq:long;
+  stamp:Stamp;
+  frame_id:string;
+}
+
+table Status {
+  header:Header;
+  hardware_id:string;
+  mcu_uptime:Duration;
+  connection_uptime:Duration;
+  drivers_active:bool;
+  driver_external_stop_present:bool;
+  driver_external_stop_stopped:bool;
+  measured_battery:float;
+  measured_12v:float;
+  measured_5v:float;
+  drive_current:float;
+  user_current:float;
+  computer_current:float;
+  total_current:float;
+  total_current_peak:float;
+  total_power_consumed:double;
+}
+
+root_type Status;

@@ -1,0 +1,18 @@
+CMake Error at CMakeLists.txt:12 (find_package):
+  By not providing "Findtermios.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "termios", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "termios" with any
+  of the following names:
+
+    termiosConfig.cmake
+    termios-config.cmake
+
+  Add the installation prefix of "termios" to CMAKE_PREFIX_PATH or set
+  "termios_DIR" to a directory containing one of the above files.  If
+  "termios" provides a separate development package or SDK, be sure it has
+  been installed.
+
+
+make: *** [Makefile:442: cmake_check_build_system] Error 1

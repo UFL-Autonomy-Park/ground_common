@@ -1,0 +1,22 @@
+-- Found ament_cmake: 0.9.11 (/opt/ros/foxy/share/ament_cmake/cmake)
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Found rclcpp: 2.4.2 (/opt/ros/foxy/share/rclcpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Found rosidl_adapter: 1.3.0 (/opt/ros/foxy/share/rosidl_adapter/cmake)
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 1.0.3 (/opt/ros/foxy/share/rmw_implementation_cmake/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found ros2_unitree_legged_msgs: 0.4.0 (/home/luke/Documents/unitree_ros2_ws/install/ros2_unitree_legged_msgs/share/ros2_unitree_legged_msgs/cmake)
+-- Found geometry_msgs: 2.0.5 (/opt/ros/foxy/share/geometry_msgs/cmake)
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+CMake Error at /opt/ros/foxy/share/ament_cmake_target_dependencies/cmake/ament_target_dependencies.cmake:77 (message):
+  ament_target_dependencies() the passed package name 'termios' was not found
+  before
+Call Stack (most recent call first):
+  CMakeLists.txt:53 (ament_target_dependencies)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real/CMakeFiles/CMakeOutput.log".
+See also "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/build/unitree_legged_real/CMakeFiles/CMakeError.log".
+make: *** [Makefile:398: cmake_check_build_system] Error 1

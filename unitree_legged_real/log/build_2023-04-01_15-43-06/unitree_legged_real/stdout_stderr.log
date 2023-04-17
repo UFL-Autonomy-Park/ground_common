@@ -1,0 +1,44 @@
+[35m[1mScanning dependencies of target ros2_twist_sub[0m
+[ 50%] Built target ros2_position_example
+[ 50%] Built target ros2_walk_example
+[ 75%] Built target ros2_udp
+[ 87%] [32mBuilding CXX object CMakeFiles/ros2_twist_sub.dir/src/ros2_twist_sub.cpp.o[0m
+In file included from [01m[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src/ros2_twist_sub.cpp:7[m[K:
+[01m[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/include/convert.h:304:86:[m[K [01;35m[Kwarning: [m[K‘[01m[Kgeometry_msgs::msg::Twist_<std::allocator<void> >::ConstPtr[m[K’ is deprecated [[01;35m[K-Wdeprecated-declarations[m[K]
+  304 | UNITREE_LEGGED_SDK::HighCmd rosMsg2Cmd(const geometry_msgs::msg::Twist::ConstPtr &msg[01;35m[K)[m[K
+      |                                                                                      [01;35m[K^[m[K
+In file included from [01m[K/opt/ros/foxy/include/geometry_msgs/msg/twist.hpp:7[m[K,
+                 from [01m[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/include/convert.h:20[m[K,
+                 from [01m[K/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/src/ros2_twist_sub.cpp:7[m[K:
+[01m[K/opt/ros/foxy/include/geometry_msgs/msg/detail/twist__struct.hpp:113:5:[m[K [01;36m[Knote: [m[Kdeclared here
+  113 |     [01;36m[KConstPtr[m[K;
+      |     [01;36m[K^~~~~~~~[m[K
+[100%] [32m[1mLinking CXX executable ros2_twist_sub[0m
+[100%] Built target ros2_twist_sub
+-- Install configuration: ""
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_twist_sub
+-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_twist_sub" to ""
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_udp
+-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_udp" to ""
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_walk_example
+-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_walk_example" to ""
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_position_example
+-- Set runtime path of "/home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/unitree_legged_real/ros2_position_example" to ""
+-- Up-to-date: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/libunitree_legged_sdk_amd64.so
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/lib/libunitree_legged_sdk_arm64.so
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/package_run_dependencies/unitree_legged_real
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/parent_prefix_path/unitree_legged_real
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/ament_prefix_path.sh
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/ament_prefix_path.dsv
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/path.sh
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/environment/path.dsv
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.bash
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.sh
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.zsh
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/local_setup.dsv
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/package.dsv
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/ament_index/resource_index/packages/unitree_legged_real
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/cmake/unitree_legged_realConfig.cmake
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/cmake/unitree_legged_realConfig-version.cmake
+-- Installing: /home/luke/Documents/unitree_ros2_ws/src/unitree_ros2_to_real/install/unitree_legged_real/share/unitree_legged_real/package.xml
