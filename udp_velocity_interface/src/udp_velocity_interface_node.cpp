@@ -11,12 +11,14 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "geometry_msgs/msg/twist.hpp"
+#include "std_msgs/msg/bool.hpp"
 
 using std::placeholders::_1;
 
 
 // using Twist = geometry_msgs::msg::Twist;
 using namespace UNITREE_LEGGED_SDK;
+bool estop;
 
 
 class UdpVelocityInterface : public rclcpp::Node
@@ -31,6 +33,10 @@ class UdpVelocityInterface : public rclcpp::Node
       twist_subscription_ = this->create_subscription<geometry_msgs::msg::Twist>(
       "cmd_vel", 10, std::bind(&UdpVelocityInterface::twist_callback, this, std::placeholders::_1));
 
+      estop_subscription_ = this->create_subscription<std_msgs::msg::Bool>(
+      "/estop", 10, std::bind(&UdpVelocityInterface::estop_callback, this, std::placeholders::_1));
+
+      estop = false;
     }
 
   private:
@@ -52,22 +58,41 @@ class UdpVelocityInterface : public rclcpp::Node
     high_cmd_ros.speed_level = 0;
     high_cmd_ros.foot_raise_height = 0;
     high_cmd_ros.body_height = 0;
-    high_cmd_ros.euler[0] = ang_x;
-    high_cmd_ros.euler[1] = ang_y;
-    high_cmd_ros.euler[2] = 0;
-    high_cmd_ros.velocity[0] = vel_x;
-    high_cmd_ros.velocity[1] = vel_y;
-    high_cmd_ros.yaw_speed = ang_z;
-    high_cmd_ros.reserve = 0;
 
-    sdk_publisher_->publish(high_cmd_ros);
+    if (estop){
+      high_cmd_ros.euler[0] = 0;
+      high_cmd_ros.euler[1] = 0;
+      high_cmd_ros.euler[2] = 0;
+      high_cmd_ros.velocity[0] = 0;
+      high_cmd_ros.velocity[1] = 0;
+      high_cmd_ros.yaw_speed = 0;
+      high_cmd_ros.reserve = 0;
+
+      sdk_publisher_->publish(high_cmd_ros);
+    }
+    else{
+      high_cmd_ros.euler[0] = ang_x;
+      high_cmd_ros.euler[1] = ang_y;
+      high_cmd_ros.euler[2] = 0;
+      high_cmd_ros.velocity[0] = vel_x;
+      high_cmd_ros.velocity[1] = vel_y;
+      high_cmd_ros.yaw_speed = ang_z;
+      high_cmd_ros.reserve = 0;
+
+      sdk_publisher_->publish(high_cmd_ros);
+    }
+  }
+
+  void estop_callback(const std_msgs::msg::Bool::SharedPtr msg) const
+  {
+    estop = msg->data;
   }
 
   rclcpp::TimerBase::SharedPtr timer_;
   rclcpp::Publisher<ros2_unitree_legged_msgs::msg::HighCmd>::SharedPtr sdk_publisher_;
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr twist_subscription_;
+  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr estop_subscription_;
   size_t count_;
-
 };
 
 int main(int argc, char **argv)
