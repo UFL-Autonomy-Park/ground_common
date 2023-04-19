@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(udp_velocity_interface)
+project(b1_udp_velocity_interface)
 
 # Default to C99
 if(NOT CMAKE_C_STANDARD)
