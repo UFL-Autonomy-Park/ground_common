@@ -10,7 +10,7 @@ import os
 
 #sys.path.append(os.path.join(os.path.dirname(__file__), '..' , 'include'))
 #sys.path.append(os.path.join(os.path.dirname(__file__), '../include'))
-sys.path.append('/home/unitree/eloquent_ws/src/unitree_ros_bridge/include/')
+sys.path.append('/home/patrick/Workspace/src/unitree/unitree_ros_bridge/include/')
 
 #Interface imports
 from sensor_msgs.msg import Imu
@@ -18,7 +18,7 @@ from geometry_msgs.msg import Quaternion, Vector3
 
 import socketserver
 
-import flatbufferss
+import flatbuffers
 import ROS.Imu.Imu
 import ROS.Imu.Header
 import ROS.Imu.Stamp
@@ -34,7 +34,7 @@ class MyTCPHandler(socketserver.BaseRequestHandler):
         recvd = self.request.recv(1024)
 
         if not recvd:
-            rospy.loginfo("Did not receive data from ROS1 side.")
+            print("Did not receive data from ROS1 side.")
         else:
             if len(recvd) > 0:
                 header = recvd[0:len(buf)]
@@ -95,7 +95,7 @@ def main(args=None):
     imu_pub = node.create_publisher(Imu, 'imu/data', 10)
 
     node.declare_parameter('SERVER_HOST','localhost')
-    node.declare_parameter('SERVER_PORT', 8888)
+    node.declare_parameter('SERVER_PORT', 9999)
 
     HOST = node.get_parameter('SERVER_HOST').value
     PORT = node.get_parameter('SERVER_PORT').value
