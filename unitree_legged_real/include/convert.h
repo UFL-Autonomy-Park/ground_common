@@ -17,7 +17,7 @@ Use of this source code is governed by the MPL-2.0 license, see LICENSE.
 #include "ros2_unitree_legged_msgs/msg/imu.h"
 #include "unitree_legged_sdk/unitree_legged_sdk.h"
 #include "rclcpp/rclcpp.hpp"
-#include "geometry_msgs/msg/twist.hpp"
+#include <geometry_msgs/msg/twist.hpp>
 
 UNITREE_LEGGED_SDK::BmsCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::BmsCmd &msg)
 {
