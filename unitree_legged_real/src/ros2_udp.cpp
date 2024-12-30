@@ -42,7 +42,7 @@ long low_count = 0;
 
 void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg)
 {
-    printf("highCmdCallback is running !\t%ld\n", ::high_count);
+    //printf("highCmdCallback is running !\t%ld\n", ::high_count);
 
     custom.high_cmd = rosMsg2Cmd(msg);
 
@@ -58,13 +58,13 @@ void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg
 
     pub_high->publish(high_state_ros);
 
-    printf("highCmdCallback ending !\t%ld\n\n", ::high_count++);
+    //printf("highCmdCallback ending !\t%ld\n\n", ::high_count++);
 }
 
 void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
 {
 
-    printf("lowCmdCallback is running !\t%ld\n", low_count);
+    //printf("lowCmdCallback is running !\t%ld\n", low_count);
 
     custom.low_cmd = rosMsg2Cmd(msg);
 
@@ -80,7 +80,7 @@ void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
 
     pub_low->publish(low_state_ros);
 
-    printf("lowCmdCallback ending!\t%ld\n\n", ::low_count++);
+    //printf("lowCmdCallback ending!\t%ld\n\n", ::low_count++);
 }
 
 int main(int argc, char **argv)
@@ -101,12 +101,12 @@ int main(int argc, char **argv)
     else if (strcasecmp(argv[1], "HIGHLEVEL") == 0)
     {
 */
-        printf("high level runing!\n");
+    //printf("high level runing!\n");
+    RCLCPP_INFO(node->get_logger(), "High level udp bridge running.");
+    pub_high = node->create_publisher<ros2_unitree_legged_msgs::msg::HighState>("high_state", 1);
+    sub_high = node->create_subscription<ros2_unitree_legged_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
 
-        pub_high = node->create_publisher<ros2_unitree_legged_msgs::msg::HighState>("high_state", 1);
-        sub_high = node->create_subscription<ros2_unitree_legged_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
-
-        rclcpp::spin(node);
+    rclcpp::spin(node);
 /*    }
     else
     {
