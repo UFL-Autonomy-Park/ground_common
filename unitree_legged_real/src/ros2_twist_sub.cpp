@@ -1,8 +1,8 @@
 #include "rclcpp/rclcpp.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_state.hpp"
-#include "ros2_unitree_legged_msgs/msg/low_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/low_state.hpp"
+#include "unitree_msgs/msg/high_cmd.hpp"
+#include "unitree_msgs/msg/high_state.hpp"
+#include "unitree_msgs/msg/low_cmd.hpp"
+#include "unitree_msgs/msg/low_state.hpp"
 #include "unitree_legged_sdk/unitree_legged_sdk.h"
 #include "convert.h"
 #include "geometry_msgs/msg/twist.hpp"
@@ -34,11 +34,11 @@ public:
 
 Custom custom;
 
-rclcpp::Subscription<ros2_unitree_legged_msgs::msg::HighCmd>::SharedPtr sub_high;
-rclcpp::Subscription<ros2_unitree_legged_msgs::msg::LowCmd>::SharedPtr sub_low;
+rclcpp::Subscription<unitree_msgs::msg::HighCmd>::SharedPtr sub_high;
+rclcpp::Subscription<unitree_msgs::msg::LowCmd>::SharedPtr sub_low;
 
-rclcpp::Publisher<ros2_unitree_legged_msgs::msg::HighState>::SharedPtr pub_high;
-rclcpp::Publisher<ros2_unitree_legged_msgs::msg::LowState>::SharedPtr pub_low;
+rclcpp::Publisher<unitree_msgs::msg::HighState>::SharedPtr pub_high;
+rclcpp::Publisher<unitree_msgs::msg::LowState>::SharedPtr pub_low;
 
 rclcpp::Subscription<Twist>::SharedPtr sub_cmd_vel;
 
@@ -46,7 +46,7 @@ long high_count = 0;
 long low_count = 0;
 long cmd_vel_count = 0;
 
-void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg)
+void highCmdCallback(const unitree_msgs::msg::HighCmd::SharedPtr msg)
 {
     printf("highCmdCallback is running !\t%ld\n", ::high_count);
 
@@ -55,7 +55,7 @@ void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg
     custom.high_udp.SetSend(custom.high_cmd);
     custom.high_udp.Send();
 
-    ros2_unitree_legged_msgs::msg::HighState high_state_ros;
+    unitree_msgs::msg::HighState high_state_ros;
 
     custom.high_udp.Recv();
     custom.high_udp.GetRecv(custom.high_state);
@@ -67,7 +67,7 @@ void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg
     printf("highCmdCallback ending !\t%ld\n\n", ::high_count++);
 }
 
-void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
+void lowCmdCallback(const unitree_msgs::msg::LowCmd::SharedPtr msg)
 {
 
     printf("lowCmdCallback is running !\t%ld\n", low_count);
@@ -77,7 +77,7 @@ void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
     custom.low_udp.SetSend(custom.low_cmd);
     custom.low_udp.Send();
 
-    ros2_unitree_legged_msgs::msg::LowState low_state_ros;
+    unitree_msgs::msg::LowState low_state_ros;
 
     custom.low_udp.Recv();
     custom.low_udp.GetRecv(custom.low_state);
@@ -100,7 +100,7 @@ void cmdVelCallback(const Twist::SharedPtr msg)
     printf("cmd_y_vel = %f\n", custom.high_cmd.velocity[1]);
     printf("cmd_yaw_vel = %f\n", custom.high_cmd.yawSpeed);
 
-    ros2_unitree_legged_msgs::msg::HighState high_state_ros;
+    unitree_msgs::msg::HighState high_state_ros;
 
     high_state_ros = state2rosMsg(custom.high_state);
 
@@ -121,8 +121,8 @@ int main(int argc, char **argv)
     {
         printf("low level running!\n");
 
-        pub_low = node->create_publisher<ros2_unitree_legged_msgs::msg::LowState>("low_state", 1);
-        sub_low = node->create_subscription<ros2_unitree_legged_msgs::msg::LowCmd>("low_cmd", 1, lowCmdCallback);
+        pub_low = node->create_publisher<unitree_msgs::msg::LowState>("low_state", 1);
+        sub_low = node->create_subscription<unitree_msgs::msg::LowCmd>("low_cmd", 1, lowCmdCallback);
 
         rclcpp::spin(node);
     }
@@ -130,8 +130,8 @@ int main(int argc, char **argv)
     {
         printf("high level running!\n");
 
-        pub_high = node->create_publisher<ros2_unitree_legged_msgs::msg::HighState>("high_state", 1);
-        sub_high = node->create_subscription<ros2_unitree_legged_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
+        pub_high = node->create_publisher<unitree_msgs::msg::HighState>("high_state", 1);
+        sub_high = node->create_subscription<unitree_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
 
         rclcpp::spin(node);
     }

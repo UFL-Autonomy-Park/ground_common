@@ -6,20 +6,20 @@ Use of this source code is governed by the MPL-2.0 license, see LICENSE.
 #ifndef _CONVERT_H_
 #define _CONVERT_H_
 
-#include "ros2_unitree_legged_msgs/msg/low_cmd.h"
-#include "ros2_unitree_legged_msgs/msg/low_state.h"
-#include "ros2_unitree_legged_msgs/msg/high_cmd.h"
-#include "ros2_unitree_legged_msgs/msg/high_state.h"
-#include "ros2_unitree_legged_msgs/msg/motor_cmd.h"
-#include "ros2_unitree_legged_msgs/msg/motor_state.h"
-#include "ros2_unitree_legged_msgs/msg/bms_cmd.h"
-#include "ros2_unitree_legged_msgs/msg/bms_state.h"
-#include "ros2_unitree_legged_msgs/msg/imu.h"
+#include "unitree_msgs/msg/low_cmd.h"
+#include "unitree_msgs/msg/low_state.h"
+#include "unitree_msgs/msg/high_cmd.h"
+#include "unitree_msgs/msg/high_state.h"
+#include "unitree_msgs/msg/motor_cmd.h"
+#include "unitree_msgs/msg/motor_state.h"
+#include "unitree_msgs/msg/bms_cmd.h"
+#include "unitree_msgs/msg/bms_state.h"
+#include "unitree_msgs/msg/imu.h"
 #include "unitree_legged_sdk/unitree_legged_sdk.h"
 #include "rclcpp/rclcpp.hpp"
 #include <geometry_msgs/msg/twist.hpp>
 
-UNITREE_LEGGED_SDK::BmsCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::BmsCmd &msg)
+UNITREE_LEGGED_SDK::BmsCmd rosMsg2Cmd(const unitree_msgs::msg::BmsCmd &msg)
 {
     UNITREE_LEGGED_SDK::BmsCmd cmd;
 
@@ -33,7 +33,7 @@ UNITREE_LEGGED_SDK::BmsCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::BmsCm
     return cmd;
 }
 
-UNITREE_LEGGED_SDK::HighCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr &msg)
+UNITREE_LEGGED_SDK::HighCmd rosMsg2Cmd(const unitree_msgs::msg::HighCmd::SharedPtr &msg)
 {
     UNITREE_LEGGED_SDK::HighCmd cmd;
 
@@ -80,7 +80,7 @@ UNITREE_LEGGED_SDK::HighCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::High
     return cmd;
 }
 
-UNITREE_LEGGED_SDK::MotorCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::MotorCmd &msg)
+UNITREE_LEGGED_SDK::MotorCmd rosMsg2Cmd(const unitree_msgs::msg::MotorCmd &msg)
 {
     UNITREE_LEGGED_SDK::MotorCmd cmd;
 
@@ -99,7 +99,7 @@ UNITREE_LEGGED_SDK::MotorCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::Mot
     return cmd;
 }
 
-UNITREE_LEGGED_SDK::LowCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr &msg)
+UNITREE_LEGGED_SDK::LowCmd rosMsg2Cmd(const unitree_msgs::msg::LowCmd::SharedPtr &msg)
 {
     UNITREE_LEGGED_SDK::LowCmd cmd;
 
@@ -131,9 +131,9 @@ UNITREE_LEGGED_SDK::LowCmd rosMsg2Cmd(const ros2_unitree_legged_msgs::msg::LowCm
     return cmd;
 }
 
-ros2_unitree_legged_msgs::msg::MotorState state2rosMsg(UNITREE_LEGGED_SDK::MotorState &state)
+unitree_msgs::msg::MotorState state2rosMsg(UNITREE_LEGGED_SDK::MotorState &state)
 {
-    ros2_unitree_legged_msgs::msg::MotorState ros_msg;
+    unitree_msgs::msg::MotorState ros_msg;
 
     ros_msg.mode = state.mode;
     ros_msg.q = state.q;
@@ -151,9 +151,9 @@ ros2_unitree_legged_msgs::msg::MotorState state2rosMsg(UNITREE_LEGGED_SDK::Motor
     return ros_msg;
 }
 
-ros2_unitree_legged_msgs::msg::IMU state2rosMsg(UNITREE_LEGGED_SDK::IMU &state)
+unitree_msgs::msg::IMU state2rosMsg(UNITREE_LEGGED_SDK::IMU &state)
 {
-    ros2_unitree_legged_msgs::msg::IMU ros_msg;
+    unitree_msgs::msg::IMU ros_msg;
 
     for (int i(0); i < 4; i++)
     {
@@ -172,9 +172,9 @@ ros2_unitree_legged_msgs::msg::IMU state2rosMsg(UNITREE_LEGGED_SDK::IMU &state)
     return ros_msg;
 }
 
-ros2_unitree_legged_msgs::msg::BmsState state2rosMsg(UNITREE_LEGGED_SDK::BmsState &state)
+unitree_msgs::msg::BmsState state2rosMsg(UNITREE_LEGGED_SDK::BmsState &state)
 {
-    ros2_unitree_legged_msgs::msg::BmsState ros_msg;
+    unitree_msgs::msg::BmsState ros_msg;
 
     for (int i(0); i < 2; i++)
     {
@@ -197,9 +197,9 @@ ros2_unitree_legged_msgs::msg::BmsState state2rosMsg(UNITREE_LEGGED_SDK::BmsStat
     return ros_msg;
 }
 
-ros2_unitree_legged_msgs::msg::LowState state2rosMsg(UNITREE_LEGGED_SDK::LowState &state)
+unitree_msgs::msg::LowState state2rosMsg(UNITREE_LEGGED_SDK::LowState &state)
 {
-    ros2_unitree_legged_msgs::msg::LowState ros_msg;
+    unitree_msgs::msg::LowState ros_msg;
 
     for (int i(0); i < 2; i++)
     {
@@ -235,9 +235,9 @@ ros2_unitree_legged_msgs::msg::LowState state2rosMsg(UNITREE_LEGGED_SDK::LowStat
     return ros_msg;
 }
 
-ros2_unitree_legged_msgs::msg::Cartesian state2rosMsg(UNITREE_LEGGED_SDK::Cartesian &state)
+unitree_msgs::msg::Cartesian state2rosMsg(UNITREE_LEGGED_SDK::Cartesian &state)
 {
-    ros2_unitree_legged_msgs::msg::Cartesian ros_msg;
+    unitree_msgs::msg::Cartesian ros_msg;
 
     ros_msg.x = state.x;
     ros_msg.y = state.y;
@@ -246,9 +246,9 @@ ros2_unitree_legged_msgs::msg::Cartesian state2rosMsg(UNITREE_LEGGED_SDK::Cartes
     return ros_msg;
 }
 
-ros2_unitree_legged_msgs::msg::HighState state2rosMsg(UNITREE_LEGGED_SDK::HighState &state)
+unitree_msgs::msg::HighState state2rosMsg(UNITREE_LEGGED_SDK::HighState &state)
 {
-    ros2_unitree_legged_msgs::msg::HighState ros_msg;
+    unitree_msgs::msg::HighState ros_msg;
 
     for (int i(0); i < 2; i++)
     {

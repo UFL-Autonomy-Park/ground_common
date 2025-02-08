@@ -1,9 +1,9 @@
 #include "rclcpp/rclcpp.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_state.hpp"
+#include "unitree_msgs/msg/high_cmd.hpp"
+#include "unitree_msgs/msg/high_state.hpp"
 #include "unitree_legged_sdk/unitree_legged_sdk.h"
-#include "ros2_unitree_legged_msgs/msg/low_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/low_state.hpp"
+#include "unitree_msgs/msg/low_cmd.hpp"
+#include "unitree_msgs/msg/low_state.hpp"
 #include "convert.h"
 // #include "geometry_msgs/msg/twist.hpp"
 #include <termios.h>
@@ -43,10 +43,10 @@ int main(int argc, char **argv)
         auto node = rclcpp::Node::make_shared("keyboard_input_node");
         // rclcpp::Publisher<Twist>::SharedPtr pub;
         rclcpp::Rate loop_rate(100);
-        ros2_unitree_legged_msgs::msg::HighCmd high_cmd_ros;
+        unitree_msgs::msg::HighCmd high_cmd_ros;
 
         // pub = node->create_publisher<Twist>("cmd_vel", 1);
-        auto pub = node->create_publisher<ros2_unitree_legged_msgs::msg::HighCmd>("high_cmd", 1);
+        auto pub = node->create_publisher<unitree_msgs::msg::HighCmd>("high_cmd", 1);
         // Twist is not working as far as I know with Ros2
 	// Twist twist;
 

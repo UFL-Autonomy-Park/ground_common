@@ -1,8 +1,8 @@
 #include "rclcpp/rclcpp.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/high_state.hpp"
-#include "ros2_unitree_legged_msgs/msg/low_cmd.hpp"
-#include "ros2_unitree_legged_msgs/msg/low_state.hpp"
+#include "unitree_msgs/msg/high_cmd.hpp"
+#include "unitree_msgs/msg/high_state.hpp"
+#include "unitree_msgs/msg/low_cmd.hpp"
+#include "unitree_msgs/msg/low_state.hpp"
 #include "unitree_legged_sdk/unitree_legged_sdk.h"
 #include "convert.h"
 
@@ -22,7 +22,7 @@ public:
 public:
     Custom()
         : low_udp(LOWLEVEL),
-          high_udp(8090, "192.168.1.61", 8082, sizeof(HighCmd), sizeof(HighState))
+          high_udp(8090, "192.168.123.161", 8082, sizeof(HighCmd), sizeof(HighState))
     {
         high_udp.InitCmdData(high_cmd);
         low_udp.InitCmdData(low_cmd);
@@ -31,16 +31,16 @@ public:
 
 Custom custom;
 
-rclcpp::Subscription<ros2_unitree_legged_msgs::msg::HighCmd>::SharedPtr sub_high;
-rclcpp::Subscription<ros2_unitree_legged_msgs::msg::LowCmd>::SharedPtr sub_low;
+rclcpp::Subscription<unitree_msgs::msg::HighCmd>::SharedPtr sub_high;
+rclcpp::Subscription<unitree_msgs::msg::LowCmd>::SharedPtr sub_low;
 
-rclcpp::Publisher<ros2_unitree_legged_msgs::msg::HighState>::SharedPtr pub_high;
-rclcpp::Publisher<ros2_unitree_legged_msgs::msg::LowState>::SharedPtr pub_low;
+rclcpp::Publisher<unitree_msgs::msg::HighState>::SharedPtr pub_high;
+rclcpp::Publisher<unitree_msgs::msg::LowState>::SharedPtr pub_low;
 
 long high_count = 0;
 long low_count = 0;
 
-void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg)
+void highCmdCallback(const unitree_msgs::msg::HighCmd::SharedPtr msg)
 {
     //printf("highCmdCallback is running !\t%ld\n", ::high_count);
 
@@ -49,7 +49,7 @@ void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg
     custom.high_udp.SetSend(custom.high_cmd);
     custom.high_udp.Send();
 
-    ros2_unitree_legged_msgs::msg::HighState high_state_ros;
+    unitree_msgs::msg::HighState high_state_ros;
 
     custom.high_udp.Recv();
     custom.high_udp.GetRecv(custom.high_state);
@@ -61,7 +61,7 @@ void highCmdCallback(const ros2_unitree_legged_msgs::msg::HighCmd::SharedPtr msg
     //printf("highCmdCallback ending !\t%ld\n\n", ::high_count++);
 }
 
-void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
+void lowCmdCallback(const unitree_msgs::msg::LowCmd::SharedPtr msg)
 {
 
     //printf("lowCmdCallback is running !\t%ld\n", low_count);
@@ -71,7 +71,7 @@ void lowCmdCallback(const ros2_unitree_legged_msgs::msg::LowCmd::SharedPtr msg)
     custom.low_udp.SetSend(custom.low_cmd);
     custom.low_udp.Send();
 
-    ros2_unitree_legged_msgs::msg::LowState low_state_ros;
+    unitree_msgs::msg::LowState low_state_ros;
 
     custom.low_udp.Recv();
     custom.low_udp.GetRecv(custom.low_state);
@@ -93,8 +93,8 @@ int main(int argc, char **argv)
     {
         printf("low level runing!\n");
 
-        pub_low = node->create_publisher<ros2_unitree_legged_msgs::msg::LowState>("low_state", 1);
-        sub_low = node->create_subscription<ros2_unitree_legged_msgs::msg::LowCmd>("low_cmd", 1, lowCmdCallback);
+        pub_low = node->create_publisher<unitree_msgs::msg::LowState>("low_state", 1);
+        sub_low = node->create_subscription<unitree_msgs::msg::LowCmd>("low_cmd", 1, lowCmdCallback);
 
         rclcpp::spin(node);
     }
@@ -103,8 +103,8 @@ int main(int argc, char **argv)
 */
     //printf("high level runing!\n");
     RCLCPP_INFO(node->get_logger(), "High level udp bridge running.");
-    pub_high = node->create_publisher<ros2_unitree_legged_msgs::msg::HighState>("high_state", 1);
-    sub_high = node->create_subscription<ros2_unitree_legged_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
+    pub_high = node->create_publisher<unitree_msgs::msg::HighState>("high_state", 1);
+    sub_high = node->create_subscription<unitree_msgs::msg::HighCmd>("high_cmd", 1, highCmdCallback);
 
     rclcpp::spin(node);
 /*    }
