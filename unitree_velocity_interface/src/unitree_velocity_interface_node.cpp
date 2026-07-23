@@ -50,11 +50,8 @@ class UnitreeVelocityInterface : public rclcpp::Node
       this->declare_parameter<std::string>("odom_frame_id", "odom");
       this->get_parameter("odom_frame_id", odom_link_id_);
 
-      this->declare_parameter<std::int64_t>("command_pub_frequency", 100);
-      this->get_parameter("command_pub_frequency", command_pub_frequency_);
-
-      this->declare_parameter<double>("command_timeout", 0.25);
-      this->get_parameter("command_timeout", command_timeout_);
+      command_pub_frequency_ = this->declare_parameter<std::int64_t>("command_pub_frequency", 100);
+      command_timeout_ = this->declare_parameter<double>("command_timeout", 0.25);
 
       if (command_pub_frequency_ <= 0.0)
       {
@@ -103,17 +100,11 @@ class UnitreeVelocityInterface : public rclcpp::Node
 
     auto high_cmd_ros = make_zero_command();
 
-    const float vel_x = msg->linear.x;
-    const float vel_y = msg->linear.y;
-    const float ang_x = msg->angular.x;
-    const float ang_y = msg->angular.y;
-    const float ang_z = msg->angular.z;
-
-    high_cmd_ros.euler[0] = static_cast<float>(msg->ang_x);
-    high_cmd_ros.euler[1] = static_cast<float>(msg->ang_y);
-    high_cmd_ros.velocity[0] = static_cast<float>(msg->vel_x);
-    high_cmd_ros.velocity[1] = static_cast<float>(msg->vel_y);
-    high_cmd_ros.yaw_speed = static_cast<float>(msg->ang_z);
+    high_cmd_ros.euler[0] = static_cast<float>(msg->angular.x);
+    high_cmd_ros.euler[1] = static_cast<float>(msg->angular.y);
+    high_cmd_ros.velocity[0] = static_cast<float>(msg->linear.x);
+    high_cmd_ros.velocity[1] = static_cast<float>(msg->linear.y);
+    high_cmd_ros.yaw_speed = static_cast<float>(msg->angular.z);
 
     latest_high_cmd_ = high_cmd_ros;
     last_command_time_ = std::chrono::steady_clock::now();
