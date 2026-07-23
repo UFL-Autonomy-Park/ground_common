@@ -8,10 +8,15 @@
 #include <termios.h>
 #include <unistd.h>
 #include <memory>
+#include <chrono>
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <stdexcept>
+#include <string>
 
 #include "geometry_msgs/msg/twist.hpp"
 #include "std_msgs/msg/bool.hpp"
-#include "unitree_msgs/msg/high_state.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 
 using std::placeholders::_1;
@@ -19,15 +24,13 @@ using std::placeholders::_1;
 
 // using Twist = geometry_msgs::msg::Twist;
 using namespace UNITREE_LEGGED_SDK;
-bool estop;
-
 
 class UnitreeVelocityInterface : public rclcpp::Node
 {
   public:
 
     UnitreeVelocityInterface()
-    : Node("unitree_velocity_interface"), count_(0)
+    : Node("unitree_velocity_interface")
     {
       sdk_publisher_ = this->create_publisher<unitree_msgs::msg::HighCmd>("high_cmd", 10);
       odom_publisher_ = this->create_publisher<nav_msgs::msg::Odometry>("platform/odometry", 10);
@@ -47,14 +50,58 @@ class UnitreeVelocityInterface : public rclcpp::Node
       this->declare_parameter<std::string>("odom_frame_id", "odom");
       this->get_parameter("odom_frame_id", odom_link_id_);
 
+      this->declare_parameter<std::int64_t>("command_pub_frequency", 100);
+      this->get_parameter("command_pub_frequency", command_pub_frequency_);
 
-      estop = false;
+      this->declare_parameter<double>("command_timeout", 0.25);
+      this->get_parameter("command_timeout", command_timeout_);
+
+      if (command_pub_frequency_ <= 0.0)
+      {
+        throw std::invalid_argument(
+          "command_pub_frequency must be greater than zero."
+        );
+      }
+      
+      double period = 1.0/static_cast<double>(command_pub_frequency_);
+      auto rate = std::chrono::duration<double>(period);
+
+      timer_ = this->create_wall_timer(rate, std::bind(&UnitreeVelocityInterface::command_pub_timer, this));
+
+      estop_ = false;
+
+      latest_high_cmd_ = make_zero_command();
     }
 
   private:
+  void command_pub_timer()
+    {
+      if (estop_ || !command_received_) {
+        publish_zeros();
+        return;
+      }
+
+      const auto now = std::chrono::steady_clock::now();
+
+      const double command_age = std::chrono::duration<double>(now - last_command_time_).count();
+
+      if (command_age > command_timeout_) {
+        command_received_ = false;
+        publish_zeros();
+        return;
+      }
+
+      sdk_publisher_->publish(latest_high_cmd_);
+
+    }
   void twist_callback(const geometry_msgs::msg::Twist::SharedPtr msg)
   {
-    unitree_msgs::msg::HighCmd high_cmd_ros;
+
+    if (estop_) {
+      return;
+    }
+
+    auto high_cmd_ros = make_zero_command();
 
     const float vel_x = msg->linear.x;
     const float vel_y = msg->linear.y;
@@ -62,37 +109,15 @@ class UnitreeVelocityInterface : public rclcpp::Node
     const float ang_y = msg->angular.y;
     const float ang_z = msg->angular.z;
 
-    high_cmd_ros.head[0] = 0xFE;
-  	high_cmd_ros.head[1] = 0xEF;
-		high_cmd_ros.level_flag = 0;
-  	high_cmd_ros.mode = 2;
-    high_cmd_ros.gait_type = 1;
-    high_cmd_ros.speed_level = 0;
-    high_cmd_ros.foot_raise_height = 0;
-    high_cmd_ros.body_height = 0;
+    high_cmd_ros.euler[0] = static_cast<float>(msg->ang_x);
+    high_cmd_ros.euler[1] = static_cast<float>(msg->ang_y);
+    high_cmd_ros.velocity[0] = static_cast<float>(msg->vel_x);
+    high_cmd_ros.velocity[1] = static_cast<float>(msg->vel_y);
+    high_cmd_ros.yaw_speed = static_cast<float>(msg->ang_z);
 
-    if (estop){
-      high_cmd_ros.euler[0] = 0;
-      high_cmd_ros.euler[1] = 0;
-      high_cmd_ros.euler[2] = 0;
-      high_cmd_ros.velocity[0] = 0;
-      high_cmd_ros.velocity[1] = 0;
-      high_cmd_ros.yaw_speed = 0;
-      high_cmd_ros.reserve = 0;
-
-      sdk_publisher_->publish(high_cmd_ros);
-    }
-    else{
-      high_cmd_ros.euler[0] = ang_x;
-      high_cmd_ros.euler[1] = ang_y;
-      high_cmd_ros.euler[2] = 0;
-      high_cmd_ros.velocity[0] = vel_x;
-      high_cmd_ros.velocity[1] = vel_y;
-      high_cmd_ros.yaw_speed = ang_z;
-      high_cmd_ros.reserve = 0;
-
-      sdk_publisher_->publish(high_cmd_ros);
-    }
+    latest_high_cmd_ = high_cmd_ros;
+    last_command_time_ = std::chrono::steady_clock::now();
+    command_received_ = true;
   }
 
   void state_callback(const unitree_msgs::msg::HighState::SharedPtr msg)
@@ -113,6 +138,11 @@ class UnitreeVelocityInterface : public rclcpp::Node
     odom_msg.twist.twist.linear.z = msg->velocity[2];
     //Angular velocity
     odom_msg.twist.twist.angular.z = msg->yaw_speed;
+    //Orientation
+    odom_msg.pose.pose.orientation.x = 0.0;
+    odom_msg.pose.pose.orientation.y = 0.0;
+    odom_msg.pose.pose.orientation.z = 0.0;
+    odom_msg.pose.pose.orientation.w = 1.0;
 
     //Add appropriate covariance - this is important for fusion
     //Lower values = higher confidence
@@ -135,22 +165,72 @@ class UnitreeVelocityInterface : public rclcpp::Node
 
   void estop_callback(const std_msgs::msg::Bool::SharedPtr msg)
   {
-    estop = msg->data;
+    estop_ = msg->data;
+    if (estop_ == true){
+      command_received_ = false;
+      publish_zeros();
+    }
   }
 
+  unitree_msgs::msg::HighCmd make_zero_command() const
+  {
+    unitree_msgs::msg::HighCmd zero_command;
+
+    // Unitree high-level command header.
+    zero_command.head[0] = 0xFE;
+    zero_command.head[1] = 0xEF;
+    zero_command.level_flag = 0;
+
+    // High-level walking mode.
+    zero_command.mode = 2;
+    zero_command.gait_type = 1;
+    zero_command.speed_level = 0;
+    zero_command.foot_raise_height = 0.0;
+    zero_command.body_height = 0.0;
+
+    zero_command.euler[0] = 0.0;
+    zero_command.euler[1] = 0.0;
+    zero_command.euler[2] = 0.0;
+
+    zero_command.velocity[0] = 0.0;
+    zero_command.velocity[1] = 0.0;
+    zero_command.yaw_speed = 0.0;
+
+    zero_command.reserve = 0;
+
+    return zero_command;
+  }
+
+  void publish_zeros()
+  {
+    sdk_publisher_->publish(make_zero_command());
+  }
+
+  // Timers
   rclcpp::TimerBase::SharedPtr timer_;
 
+  // Publishers
   rclcpp::Publisher<unitree_msgs::msg::HighCmd>::SharedPtr sdk_publisher_;
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_publisher_;
 
+  // Subscribers
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr twist_subscription_;
   rclcpp::Subscription<unitree_msgs::msg::HighState>::SharedPtr high_subscription_;
   rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr estop_subscription_;
 
+  // ROS parameters
   std::string odom_link_id_;
   std::string base_link_id_;
+  std::int64_t command_pub_frequency_;
+  double command_timeout_;
 
-  size_t count_;
+  // Safety checks
+  bool estop_{false};
+  bool command_received_{false}; 
+
+  // Variable storage
+  unitree_msgs::msg::HighCmd latest_high_cmd_;
+  std::chrono::steady_clock::time_point last_command_time_;
 
 };
 
