@@ -39,10 +39,10 @@ set(CMAKE_CXX_FLAGS "-O3")
 
 include_directories(
     include
-    ${CMAKE_SOURCE_DIR}/unitree_legged_sdk-master/include
+    ${CMAKE_SOURCE_DIR}/unitree_legged_sdk-3.5.1/include
 )
 
-link_directories(${CMAKE_SOURCE_DIR}/unitree_legged_sdk-master/lib)
+link_directories(${CMAKE_SOURCE_DIR}/unitree_legged_sdk-3.5.1/lib)
 
 add_executable(twist_sub src/ros2_twist_sub.cpp)
 target_link_libraries(twist_sub ${EXTRA_LIBS})
@@ -75,7 +75,7 @@ install(TARGETS
 )
 
 install(
-DIRECTORY ${CMAKE_SOURCE_DIR}/unitree_legged_sdk-master/lib/
+DIRECTORY ${CMAKE_SOURCE_DIR}/unitree_legged_sdk-3.5.1/lib/
 DESTINATION lib
 )
 
