@@ -20,6 +20,8 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(unitree_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(unitree_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 
 # uncomment the following section in order to fill in
@@ -47,7 +49,13 @@ link_directories(${CMAKE_SOURCE_DIR}/unitree_legged_sdk-3.5.1/lib)
 
 add_executable(unitree_velocity_interface_node src/unitree_velocity_interface_node.cpp)
 target_link_libraries(unitree_velocity_interface_node ${EXTRA_LIBS})
-ament_target_dependencies(unitree_velocity_interface_node rclcpp geometry_msgs unitree_msgs)
+ament_target_dependencies(
+  unitree_velocity_interface_node 
+  rclcpp 
+  geometry_msgs 
+  unitree_msgs
+  std_msgs
+  nav_msgs)
 
 install(TARGETS
     unitree_velocity_interface_node
