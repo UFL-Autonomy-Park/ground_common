@@ -1,4 +1,4 @@
-microstrain_inertial_driver:
+/**:
   ros__parameters:
     port: "/dev/microstrain_main"
     aux_port: "/dev/microstrain_aux"
