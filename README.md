@@ -48,7 +48,7 @@ Launches [`holonomic_interpreter`](https://github.com/UFL-Autonomy-Park/holonomi
 | `launch_emlid` | Launch the Emlid interface | `true` |
 | `launch_zed` | Launch the ZED camera wrapper | `false` |
 | `zed_model` | ZED camera model | `zed2i` |
-| `zed_camera_name` | ZED camera node name | `zed` |
+| `zed_camera_name` | Globally unique Zed camera name | `${ROBOT_NAMESPACE}_zed` |
 | `zed_namespace` | Namespace used by the ZED wrapper | `go1` |
 | `launch_velodyne` | Launch the Velodyne LiDAR driver | `true` |
 
