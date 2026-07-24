@@ -111,18 +111,89 @@ def generate_launch_description():
 
     # Velodyne LiDAR
     launch_velodyne = LaunchConfiguration("launch_velodyne")
-    velodyne_launch_path = PathJoinSubstitution(
-        [FindPackageShare("velodyne"), "launch", "velodyne-all-nodes-VLP16-launch.py"]
-    )
-    velodyne_lidar = GroupAction(
+
+    velodyne_driver_params = PathJoinSubstitution(
         [
-            PushRosNamespace(robot_namespace),
-            SetRemap("velodyne_packets", "sensors/lidar/packets"),
-            SetRemap("velodyne_points", "sensors/lidar/points"),
-            SetRemap("scan", "sensors/lidar/scan"),
-            IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([velodyne_launch_path]),
-            ),
+            FindPackageShare("velodyne_driver"),
+            "config",
+            "VLP16-velodyne_driver_node-params.yaml",
+        ]
+    )
+
+    velodyne_transform_params = PathJoinSubstitution(
+        [
+            FindPackageShare("velodyne_pointcloud"),
+            "config",
+            "VLP16-velodyne_transform_node-params.yaml",
+        ]
+    )
+
+    velodyne_calibration = PathJoinSubstitution(
+        [
+            FindPackageShare("velodyne_pointcloud"),
+            "params",
+            "VLP16db.yaml",
+        ]
+    )
+
+    velodyne_laserscan_params = PathJoinSubstitution(
+        [
+            FindPackageShare("velodyne_laserscan"),
+            "config",
+            "default-velodyne_laserscan_node-params.yaml",
+        ]
+    )
+
+    velodyne_frame = ParameterValue(
+        [robot_namespace, "/velodyne"],
+        value_type=str,
+    )
+
+    velodyne_driver = Node(
+        package="velodyne_driver",
+        executable="velodyne_driver_node",
+        namespace=robot_namespace,
+        output="screen",
+        parameters=[
+            velodyne_driver_params,
+            {
+                "device_ip": "192.168.2.201",
+                "frame_id": velodyne_frame,
+            },
+        ],
+        remappings=[
+            ("velodyne_packets", "sensors/lidar/packets"),
+        ],
+        condition=IfCondition(launch_velodyne),
+    )
+
+    velodyne_transform = Node(
+        package="velodyne_pointcloud",
+        executable="velodyne_transform_node",
+        namespace=robot_namespace,
+        output="screen",
+        parameters=[
+            velodyne_transform_params,
+            {
+                "calibration": velodyne_calibration,
+            },
+        ],
+        remappings=[
+            ("velodyne_packets", "sensors/lidar/packets"),
+            ("velodyne_points", "sensors/lidar/points"),
+        ],
+        condition=IfCondition(launch_velodyne),
+    )
+
+    velodyne_laserscan = Node(
+        package="velodyne_laserscan",
+        executable="velodyne_laserscan_node",
+        namespace=robot_namespace,
+        output="screen",
+        parameters=[velodyne_laserscan_params],
+        remappings=[
+            ("velodyne_points", "sensors/lidar/points"),
+            ("scan", "sensors/lidar/scan"),
         ],
         condition=IfCondition(launch_velodyne),
     )
@@ -172,7 +243,9 @@ def generate_launch_description():
             ),
             microstrain_imu,
             emlid_gps,
-            velodyne_lidar,
             zed_stereo_camera,
+            velodyne_driver,
+            velodyne_transform,
+            velodyne_laserscan,
         ]
     )
