@@ -72,3 +72,4 @@ The static transforms for each robotic platform are hard-coded into `transforms.
 
 ## TO-DO:
 - Add static transform for LiDAR
+- Add static transform for Zed `${ZED_NAME}_camera_link`

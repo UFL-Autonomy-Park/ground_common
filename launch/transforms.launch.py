@@ -1,3 +1,4 @@
+from os import name
 from typing import Tuple
 
 from launch.actions import (
@@ -20,19 +21,27 @@ MODEL_TRANSFORMS = {
     ("unitree", "go1"): {
         "gps": {"xyz": (0.0, 0.0, 0.2), "rpy": (0.0, 0.0, 0.0)},
         "imu": {"xyz": (0.1, 0.0, 0.2), "rpy": (0.0, 0.0, 0.0)},
+        "lidar": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "zed": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
     },
     ("unitree", "b1"): {
         "gps": {"xyz": (0.0, 0.0, 0.64), "rpy": (0.0, 0.0, 0.0)},
         "imu": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "lidar": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "zed": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
     },
     # CLEARPATH VALUES ARE OUTDATED
     ("clearpath", "husky"): {
         "gps": {"xyz": (0.0, 0.0, 0.64), "rpy": (0.0, 0.0, 0.0)},
         "imu": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "lidar": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "zed": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
     },
     ("clearpath", "jackal"): {
         "gps": {"xyz": (0.0, 0.0, 0.64), "rpy": (0.0, 0.0, 0.0)},
         "imu": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "lidar": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
+        "zed": {"xyz": (0.0, 0.0, 0.0), "rpy": (0.0, 0.0, 0.0)},
     },
 }
 
@@ -133,9 +142,15 @@ def platform_transforms(context):
 
     transforms = MODEL_TRANSFORMS[platform_model]
 
+    zed_camera_name = LaunchConfiguration("zed_camera_name").perform(context).strip()
+    if not zed_camera_name:
+        raise RuntimeError("zed_camera_name cannot be empty")
+
     base_link_frame = f"{robot_namespace}/base_link"
     navsat_link_frame = f"{robot_namespace}/navsat_link"
     imu_link_frame = f"{robot_namespace}/imu_link"
+    lidar_link_frame = f"{robot_namespace}/velodyne"
+    zed_link_frame = f"{zed_camera_name}_camera_link"
 
     return [
         make_static_transform_node(
@@ -153,6 +168,22 @@ def platform_transforms(context):
             child_frame=imu_link_frame,
             xyz=transforms["imu"]["xyz"],
             rpy=transforms["imu"]["rpy"],
+        ),
+        make_static_transform_node(
+            node_name="static_lidar_tf_publisher",
+            namespace=robot_namespace,
+            parent_frame=base_link_frame,
+            child_frame=lidar_link_frame,
+            xyz=transforms["lidar"]["xyz"],
+            rpy=transforms["lidar"]["rpy"],
+        ),
+        make_static_transform_node(
+            node_name="static_zed_tf_publisher",
+            namespace=robot_namespace,
+            parent_frame=base_link_frame,
+            child_frame=zed_link_frame,
+            xyz=transforms["zed"]["xyz"],
+            rpy=transforms["zed"]["rpy"],
         ),
     ]
 
@@ -173,6 +204,11 @@ def generate_launch_description():
                 description=(
                     "Namespace for the specific robot, without a leading slash"
                 ),
+            ),
+            DeclareLaunchArgument(
+                "zed_camera_name",
+                default_value="zed",
+                description="ZED camera name",
             ),
             OpaqueFunction(function=platform_transforms),
         ]

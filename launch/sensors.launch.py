@@ -1,4 +1,3 @@
-from ament_index_python.packages import get_package_share_directory
 from launch.actions import (
     DeclareLaunchArgument,
     GroupAction,
@@ -10,11 +9,11 @@ from launch.substitutions import (
     LaunchConfiguration,
     PathJoinSubstitution,
 )
-from launch_ros.actions import Node, PushRosNamespace, SetParameter, SetRemap
+from launch_ros.actions import Node, PushRosNamespace, SetRemap
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+from nav2_common.launch import RewrittenYaml
 
-import launch
 from launch import LaunchDescription
 
 
@@ -40,20 +39,24 @@ def generate_launch_description():
     )
     imu_namespace = PathJoinSubstitution([robot_namespace, "sensors", "imu"])
 
-    imu_frame = ParameterValue(
-        [robot_namespace, "/imu_link"],
-        value_type=str,
+    # Generate a temporary parameter file
+    configured_microstrain_param = RewrittenYaml(
+        source_file=microstrain_param,
+        param_rewrites={
+            "frame_id": [robot_namespace, "/imu_link"],
+        },
+        convert_types=True,
     )
+
     microstrain_imu = GroupAction(
         [
             SetRemap("imu/data", "data"),
             SetRemap("/moving_ang", "moving_ang"),
-            SetParameter(name="imu_frame_id", value=imu_frame),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([microstrain_launch_path]),
                 launch_arguments={
                     "namespace": imu_namespace,
-                    "params_file": microstrain_param,
+                    "params_file": configured_microstrain_param,
                     "configure": "true",
                     "activate": "true",
                 }.items(),
@@ -101,6 +104,8 @@ def generate_launch_description():
             "camera_model": zed_model,
             "camera_name": zed_camera_name,
             "namespace": zed_namespace,
+            "publish_tf": "false",
+            "publish_map_tf": "false",
         }.items(),
     )
 
@@ -157,7 +162,7 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument(
                 "zed_namespace",
-                default_value="go1",
+                default_value="robot_zed",
                 description="Optional ZED namespace",
             ),
             DeclareLaunchArgument(

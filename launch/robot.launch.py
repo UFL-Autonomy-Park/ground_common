@@ -70,6 +70,7 @@ def generate_launch_description():
             "platform": platform,
             "model": model,
             "robot_namespace": robot_namespace,
+            "zed_camera_name": zed_camera_name,
         }.items(),
     )
 
@@ -141,12 +142,12 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument(
                 "zed_camera_name",
-                default_value="zed",
-                description="ZED camera name",
+                default_value=[robot_namespace, "_zed"],
+                description="Globally unique ZED camera name",
             ),
             DeclareLaunchArgument(
                 "zed_namespace",
-                default_value="homebrew",
+                default_value=robot_namespace,
                 description="Optional ZED namespace",
             ),
             DeclareLaunchArgument(

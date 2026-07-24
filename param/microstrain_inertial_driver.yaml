@@ -1,13 +1,14 @@
 microstrain_inertial_driver:
   ros__parameters:
     port: "/dev/microstrain_main"
-    aux_port: "/dev/ttyACM1"
+    aux_port: "/dev/microstrain_aux"
     baudrate: 115200
 
     use_enu_frame: true
     imu_data_rate: 100
 
-    publish_mount_to_frame_id_transform: False
+    frame_id: "imu_link"
+    publish_mount_to_frame_id_transform: false
 
     debug: false
     diagnostics: true
