@@ -52,7 +52,7 @@ class EmlidInterface(Node):
 
         # GPS stream
         self.stream = input_stream.GenericInputStream.open_stream(
-            emlid_device_path, baud_rate, timeout=timer_period
+            emlid_device_path, baud=baud_rate, timeout=timer_period
         )
         self.get_logger().info("Connected to Emlid and streaming data.")
 
