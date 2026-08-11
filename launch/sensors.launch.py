@@ -111,6 +111,10 @@ def generate_launch_description():
 
     # Velodyne LiDAR
     launch_velodyne = LaunchConfiguration("launch_velodyne")
+    velodyne_model = LaunchConfiguration("velodyne_model")
+    velodyne_ip = LaunchConfiguration("velodyne_ip")
+    velodyne_port = LaunchConfiguration("velodyne_port")
+    velodyne_rpm = LaunchConfiguration("velodyne_rpm")
 
     velodyne_driver_params = PathJoinSubstitution(
         [
@@ -157,8 +161,11 @@ def generate_launch_description():
         parameters=[
             velodyne_driver_params,
             {
-                "device_ip": "192.168.2.201",
+                "model": velodyne_model,
+                "device_ip": velodyne_ip,
                 "frame_id": velodyne_frame,
+                "rpm": velodyne_rpm,
+                "port": velodyne_port
             },
         ],
         remappings=[
@@ -175,6 +182,7 @@ def generate_launch_description():
         parameters=[
             velodyne_transform_params,
             {
+                "model": velodyne_model,
                 "calibration": velodyne_calibration,
             },
         ],
@@ -240,6 +248,26 @@ def generate_launch_description():
                 "launch_velodyne",
                 default_value="true",
                 description="Launch Velodyne LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_model",
+                default_value="VLP16",
+                description="Velodyne model",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_ip",
+                default_value="192.168.3.201",
+                description="IP to reach LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_port",
+                default_value="2368",
+                description="Port to reach LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_rpm",
+                default_value="600.0",
+                description="RPM for LiDAR",
             ),
             microstrain_imu,
             emlid_gps,

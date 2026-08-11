@@ -1,5 +1,6 @@
 from launch.actions import (
     DeclareLaunchArgument,
+    GroupAction,
     IncludeLaunchDescription,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -8,6 +9,7 @@ from launch.substitutions import (
     PathJoinSubstitution,
 )
 from launch_ros.substitutions import FindPackageShare
+from launch.conditions import IfCondition
 
 from launch import LaunchDescription
 
@@ -15,6 +17,7 @@ from launch import LaunchDescription
 def generate_launch_description():
 
     # get parameters
+    launch_platform = LaunchConfiguration("launch_platform")
     platform = LaunchConfiguration("platform")
     model = LaunchConfiguration("model")
     robot_namespace = LaunchConfiguration("robot_namespace")
@@ -25,17 +28,27 @@ def generate_launch_description():
     zed_camera_name = LaunchConfiguration("zed_camera_name")
     zed_namespace = LaunchConfiguration("zed_namespace")
     launch_velodyne = LaunchConfiguration("launch_velodyne")
+    velodyne_model = LaunchConfiguration("velodyne_model")
+    velodyne_rpm = LaunchConfiguration("velodyne_rpm")
+    velodyne_ip = LaunchConfiguration("velodyne_ip")
+    velodyne_port = LaunchConfiguration("velodyne_port")
+    launch_holo_interp = LaunchConfiguration("launch_holo_interp")
 
     # launch platform
     platform_launch_path = PathJoinSubstitution(
         [FindPackageShare("minimal_startup_ground"), "launch", "platform.launch.py"]
     )
-    platform_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource([platform_launch_path]),
-        launch_arguments={
-            "platform": platform,
-            "robot_namespace": robot_namespace,
-        }.items(),
+    platform_launch = GroupAction(
+        [
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource([platform_launch_path]),
+                launch_arguments={
+                    "platform": platform,
+                    "robot_namespace": robot_namespace,
+                }.items(),
+            )
+        ],
+        condition=IfCondition(launch_platform),
     )
 
     # launch sensors
@@ -55,6 +68,10 @@ def generate_launch_description():
             "zed_camera_name": zed_camera_name,
             "zed_namespace": zed_namespace,
             "launch_velodyne": launch_velodyne,
+            "velodyne_model": velodyne_model,
+            "velodyne_ip": velodyne_ip,
+            "velodyne_port": velodyne_port,
+            "velodyne_rpm": velodyne_rpm
         }.items(),
     )
 
@@ -95,17 +112,27 @@ def generate_launch_description():
             "holonomic_interpreter.launch.py",
         ]
     )
-    holonomic_interpreter_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            [holonomic_interpreter_launch_path],
-        ),
-        launch_arguments={
-            "robot_namespace": robot_namespace,
-        }.items(),
+    holonomic_interpreter_launch = GroupAction(
+        [
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    [holonomic_interpreter_launch_path],
+                ),
+                launch_arguments={
+                    "robot_namespace": robot_namespace,
+                }.items(),
+            )
+        ],
+        condition=IfCondition(launch_holo_interp)
     )
 
     return LaunchDescription(
-        [
+        [   
+            DeclareLaunchArgument(
+                "launch_platform",
+                default_value="true",
+                description="Launch platform-specific control packages",
+            ),
             DeclareLaunchArgument(
                 "platform",
                 description="Platform name: `unitree` or `clearpath`",
@@ -154,6 +181,31 @@ def generate_launch_description():
                 "launch_velodyne",
                 default_value="true",
                 description="Launch Velodyne LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_model",
+                default_value="VLP16",
+                description="Velodyne model",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_ip",
+                default_value="192.168.3.201",
+                description="IP to reach LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_port",
+                default_value="2368",
+                description="Port to reach LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "velodyne_rpm",
+                default_value="600.0",
+                description="RPM for LiDAR",
+            ),
+            DeclareLaunchArgument(
+                "launch_holo_interp",
+                default_value="true",
+                description="Launch holonomic interpreter package",
             ),
             platform_launch,
             sensors_launch,
