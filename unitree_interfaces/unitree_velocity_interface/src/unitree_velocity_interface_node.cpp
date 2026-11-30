@@ -16,7 +16,7 @@
 #include <string>
 
 #include "geometry_msgs/msg/twist.hpp"
-#include "std_msgs/msg/bool.hpp"
+#include "std_msgs/msg/empty.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 
 using std::placeholders::_1;
@@ -41,8 +41,10 @@ class UnitreeVelocityInterface : public rclcpp::Node
       high_subscription_ = this->create_subscription<unitree_msgs::msg::HighState>(
       "high_state", 10, std::bind(&UnitreeVelocityInterface::state_callback, this, std::placeholders::_1));
 
-      estop_subscription_ = this->create_subscription<std_msgs::msg::Bool>(
-      "/estop", 10, std::bind(&UnitreeVelocityInterface::estop_callback, this, std::placeholders::_1));
+      // The dead man's switch (ground_sign_of_life): the lab PC publishes
+      // /sign_of_life at 5 Hz, and the robot moves only while it arrives
+      sign_of_life_subscription_ = this->create_subscription<std_msgs::msg::Empty>(
+      "/sign_of_life", rclcpp::SensorDataQoS(), std::bind(&UnitreeVelocityInterface::sign_of_life_callback, this, std::placeholders::_1));
 
       this->declare_parameter<std::string>("base_link_id", "base_link");
       this->get_parameter("base_link_id", base_link_id_);
@@ -52,6 +54,14 @@ class UnitreeVelocityInterface : public rclcpp::Node
 
       command_pub_frequency_ = this->declare_parameter<std::int64_t>("command_pub_frequency", 100);
       command_timeout_ = this->declare_parameter<double>("command_timeout", 0.25);
+      sign_of_life_timeout_s_ = this->declare_parameter<double>("sign_of_life_timeout_s", 0.6);
+
+      if (!(sign_of_life_timeout_s_ > 0.0))
+      {
+        throw std::invalid_argument(
+          "sign_of_life_timeout_s must be greater than zero."
+        );
+      }
 
       if (command_pub_frequency_ <= 0.0)
       {
@@ -65,15 +75,14 @@ class UnitreeVelocityInterface : public rclcpp::Node
 
       timer_ = this->create_wall_timer(rate, std::bind(&UnitreeVelocityInterface::command_pub_timer, this));
 
-      estop_ = false;
-
       latest_high_cmd_ = make_zero_command();
     }
 
   private:
   void command_pub_timer()
     {
-      if (estop_ || !command_received_) {
+      if (!sign_of_life_alive() || !command_received_) {
+        command_received_ = false;
         publish_zeros();
         return;
       }
@@ -94,7 +103,7 @@ class UnitreeVelocityInterface : public rclcpp::Node
   void twist_callback(const geometry_msgs::msg::Twist::SharedPtr msg)
   {
 
-    if (estop_) {
+    if (!sign_of_life_alive()) {
       return;
     }
 
@@ -154,13 +163,19 @@ class UnitreeVelocityInterface : public rclcpp::Node
     odom_publisher_->publish(odom_msg);
   }
 
-  void estop_callback(const std_msgs::msg::Bool::SharedPtr msg)
+  void sign_of_life_callback(const std_msgs::msg::Empty::SharedPtr)
   {
-    estop_ = msg->data;
-    if (estop_ == true){
-      command_received_ = false;
-      publish_zeros();
+    last_sign_of_life_time_ = std::chrono::steady_clock::now();
+    sign_of_life_received_ = true;
+  }
+
+  bool sign_of_life_alive() const
+  {
+    if (!sign_of_life_received_) {
+      return false;
     }
+    const double age = std::chrono::duration<double>(std::chrono::steady_clock::now() - last_sign_of_life_time_).count();
+    return age <= sign_of_life_timeout_s_;
   }
 
   unitree_msgs::msg::HighCmd make_zero_command() const
@@ -207,16 +222,18 @@ class UnitreeVelocityInterface : public rclcpp::Node
   // Subscribers
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr twist_subscription_;
   rclcpp::Subscription<unitree_msgs::msg::HighState>::SharedPtr high_subscription_;
-  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr estop_subscription_;
+  rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr sign_of_life_subscription_;
 
   // ROS parameters
   std::string odom_link_id_;
   std::string base_link_id_;
   std::int64_t command_pub_frequency_;
   double command_timeout_;
+  double sign_of_life_timeout_s_;
 
   // Safety checks
-  bool estop_{false};
+  bool sign_of_life_received_{false};
+  std::chrono::steady_clock::time_point last_sign_of_life_time_;
   bool command_received_{false}; 
 
   // Variable storage

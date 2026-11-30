@@ -43,6 +43,8 @@ def launch_platform(context):
                 "odom_frame_id": odom_frame,
                 "command_pub_frequency": 100,
                 "command_timeout": 0.25,
+                # ground_sign_of_life.SIGN_OF_LIFE_TIMEOUT_S
+                "sign_of_life_timeout_s": 0.6,
             }
         ],
         remappings=[
