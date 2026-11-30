@@ -82,6 +82,11 @@ def generate_launch_description():
         parameters=[emlid_param, {"navsat_link_id": navsat_frame}],
         remappings=[("rtk/fix", "sensors/gps/fix")],
         condition=IfCondition(launch_emlid),
+        # emlid_interface exits when /dev/emlid is missing or fails (it was
+        # unplugged, or lost power, e.g. the Go1's accessories plugged in
+        # after the Jetson): retry until it is back
+        respawn=True,
+        respawn_delay=2.0,
     )
 
     # Zed 2i
