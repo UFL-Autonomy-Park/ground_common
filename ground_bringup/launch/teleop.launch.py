@@ -2,7 +2,7 @@
 
     ros2 launch ground_bringup teleop.launch.py robot:=go1_01
 
-Hold L1 and push the right stick: up is park +x. Needs the dead man's switch
+Hold L1 and push the right stick: up is park -x, left is park -y. Needs the dead man's switch
 (ros2 run ground_sign_of_life sign_of_life) running. Tested only on the Go1.
 """
 from launch.actions import DeclareLaunchArgument

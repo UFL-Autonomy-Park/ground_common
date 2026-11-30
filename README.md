@@ -69,8 +69,8 @@ switch running (above) and the white DualSense plugged in (aero_common's):
 ros2 launch ground_bringup teleop.launch.py robot:=go1_01
 ```
 
-Hold L1 and push the right stick: up is park +x, left is park +y, up to
-0.5 m/s. The robot turns to face the direction it walks. Let go of L1 and it
+Hold L1 and push the right stick: up is park -x, left is park -y (looking
+down the park toward the sheds), up to 0.5 m/s. The robot turns to face the direction it walks. Let go of L1 and it
 stops; teleop then publishes nothing, so an experiment can command the
 robot. Button and axis numbers are in `ground_bringup/param/dualsense.yaml`;
 to check them, watch which entry changes:

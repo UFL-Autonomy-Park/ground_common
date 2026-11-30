@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 //Joystick velocity commands for one ground robot, in the Autonomy Park frame
-//(right stick up: +x, left: +y), on autonomy_park/setpoint_velocity/cmd_vel,
+//(right stick up: -x, left: -y, looking down the park toward the sheds), on autonomy_park/setpoint_velocity/cmd_vel,
 //only while the deadman button (L1) is held. On release, or if joy messages
 //stop while it is held, zero velocity for stop_duration_s, then nothing, so
 //another program (an experiment) can command the robot. holonomic_interpreter
 //turns the command into the robot's own. Tested only on the Unitree Go1.
 #include <chrono>
+#include <cmath>
 #include <memory>
 
 #include "geometry_msgs/msg/twist_stamped.hpp"
@@ -22,6 +23,8 @@ public:
         //No defaults: ground_bringup/param/dualsense.yaml must be loaded
         config_.x_axis = static_cast<int>(declare_parameter<int64_t>("x_axis"));
         config_.y_axis = static_cast<int>(declare_parameter<int64_t>("y_axis"));
+        config_.x_axis_sign = declare_parameter<double>("x_axis_sign");
+        config_.y_axis_sign = declare_parameter<double>("y_axis_sign");
         config_.deadman_button = static_cast<int>(declare_parameter<int64_t>("deadman_button"));
         config_.velocity_max_mps = declare_parameter<double>("velocity_max_mps");
         joy_timeout_s_ = declare_parameter<double>("joy_timeout_s");
@@ -30,13 +33,17 @@ public:
         if (!(config_.velocity_max_mps > 0.0) || !(joy_timeout_s_ > 0.0) || !(stop_duration_s_ > 0.0) || !(publish_rate_hz > 0.0)) {
             throw std::invalid_argument("velocity_max_mps, joy_timeout_s, stop_duration_s and publish_rate_hz must be positive");
         }
+        if (std::abs(config_.x_axis_sign) != 1.0 || std::abs(config_.y_axis_sign) != 1.0) {
+            throw std::invalid_argument("x_axis_sign and y_axis_sign must be 1 or -1");
+        }
 
         cmd_publisher_ = create_publisher<geometry_msgs::msg::TwistStamped>("autonomy_park/setpoint_velocity/cmd_vel", 10);
         joy_sub_ = create_subscription<sensor_msgs::msg::Joy>("/joy", 10, std::bind(&Teleop::joy_callback, this, std::placeholders::_1));
         timer_ = create_wall_timer(std::chrono::duration<double>(1.0 / publish_rate_hz), std::bind(&Teleop::timer_callback, this));
 
-        RCLCPP_INFO(get_logger(), "Hold L1 (button %d) to drive %s: right stick, axes %d (park x) and %d (park y), up to %.2f m/s",
-                    config_.deadman_button, get_namespace(), config_.x_axis, config_.y_axis, config_.velocity_max_mps);
+        RCLCPP_INFO(get_logger(), "Hold L1 (button %d) to drive %s: right stick up is park %sx, left is park %sy, up to %.2f m/s",
+                    config_.deadman_button, get_namespace(), config_.x_axis_sign > 0 ? "+" : "-",
+                    config_.y_axis_sign > 0 ? "+" : "-", config_.velocity_max_mps);
     }
 
 private:

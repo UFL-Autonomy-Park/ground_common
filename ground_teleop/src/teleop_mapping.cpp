@@ -27,8 +27,8 @@ TeleopCommand map_joy(const std::vector<float> &axes, const std::vector<int> &bu
         return command;
     }
     command.deadman_held = true;
-    command.x_mps = x * config.velocity_max_mps;
-    command.y_mps = y * config.velocity_max_mps;
+    command.x_mps = config.x_axis_sign * x * config.velocity_max_mps;
+    command.y_mps = config.y_axis_sign * y * config.velocity_max_mps;
     //A diagonal reaches sqrt(2) times the maximum: cap the norm
     const double norm = std::hypot(command.x_mps, command.y_mps);
     if (norm > config.velocity_max_mps) {

@@ -23,5 +23,6 @@ topic and frame names change.
   `autonomy_park/pose`; `origin_rotation` is gone.
 - **New: `ground_sign_of_life`.** `unitree_velocity_interface` moves only while
   `/sign_of_life` arrives; `/estop` is gone.
-- **New: `ground_teleop`**, the DualSense in the park frame (right stick),
+- **New: `ground_teleop`**, the DualSense in the park frame (right stick up
+  is -x, left is -y),
   L1 held to move. Tested only on the Go1.

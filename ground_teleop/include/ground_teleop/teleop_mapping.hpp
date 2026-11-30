@@ -8,8 +8,10 @@
 namespace ground_teleop {
 
 struct TeleopConfig {
-    int x_axis;              //Right stick up/down: park x (up is +x)
-    int y_axis;              //Right stick left/right: park y (left is +y)
+    int x_axis;              //Right stick up/down: park x
+    int y_axis;              //Right stick left/right: park y
+    double x_axis_sign;      //1: stick up (joy positive) is +x; -1: up is -x
+    double y_axis_sign;      //1: stick left (joy positive) is +y; -1: left is -y
     int deadman_button;      //L1: the robot moves only while it is held
     double velocity_max_mps; //Full stick deflection; the command's norm is capped here
 };
