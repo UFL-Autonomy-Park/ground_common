@@ -11,7 +11,7 @@ def generate_launch_description():
     robot_namespace = LaunchConfiguration("robot_namespace")
 
     localization_params = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "param", "localization.yaml"]
+        [FindPackageShare("ground_bringup"), "param", "localization.yaml"]
     )
 
     odom_frame = ParameterValue([robot_namespace, "/odom"], value_type=str)

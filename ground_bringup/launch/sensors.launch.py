@@ -32,7 +32,7 @@ def generate_launch_description():
     )
     microstrain_param = PathJoinSubstitution(
         [
-            FindPackageShare("minimal_startup_ground"),
+            FindPackageShare("ground_bringup"),
             "param",
             "microstrain_inertial_driver.yaml",
         ]
@@ -68,7 +68,7 @@ def generate_launch_description():
     # Emlid GPS
     launch_emlid = LaunchConfiguration("launch_emlid")
     emlid_param = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "param", "emlid_interface.yaml"]
+        [FindPackageShare("ground_bringup"), "param", "emlid_interface.yaml"]
     )
     navsat_frame = ParameterValue(
         [robot_namespace, "/navsat_link"],

@@ -36,7 +36,7 @@ def generate_launch_description():
 
     # launch platform
     platform_launch_path = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "launch", "platform.launch.py"]
+        [FindPackageShare("ground_bringup"), "launch", "platform.launch.py"]
     )
     platform_launch = GroupAction(
         [
@@ -53,7 +53,7 @@ def generate_launch_description():
 
     # launch sensors
     sensors_launch_path = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "launch", "sensors.launch.py"]
+        [FindPackageShare("ground_bringup"), "launch", "sensors.launch.py"]
     )
     sensors_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -77,7 +77,7 @@ def generate_launch_description():
 
     # launch transforms
     transforms_launch_path = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "launch", "transforms.launch.py"]
+        [FindPackageShare("ground_bringup"), "launch", "transforms.launch.py"]
     )
     transforms_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -93,7 +93,7 @@ def generate_launch_description():
 
     # launch localization
     localization_launch_path = PathJoinSubstitution(
-        [FindPackageShare("minimal_startup_ground"), "launch", "localization.launch.py"]
+        [FindPackageShare("ground_bringup"), "launch", "localization.launch.py"]
     )
     localization_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -107,7 +107,7 @@ def generate_launch_description():
     # launch holonomic interpreter
     holonomic_interpreter_launch_path = PathJoinSubstitution(
         [
-            FindPackageShare("minimal_startup_ground"),
+            FindPackageShare("ground_bringup"),
             "launch",
             "holonomic_interpreter.launch.py",
         ]

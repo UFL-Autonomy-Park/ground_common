@@ -12,7 +12,7 @@ def generate_launch_description():
 
     default_param_file = PathJoinSubstitution(
         [
-            FindPackageShare("minimal_startup_ground"),
+            FindPackageShare("ground_bringup"),
             "param",
             "holonomic_interpreter.yaml",
         ]

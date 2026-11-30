@@ -3,7 +3,7 @@ from glob import glob
 
 from setuptools import setup
 
-package_name = "minimal_startup_ground"
+package_name = "ground_bringup"
 
 setup(
     name=package_name,

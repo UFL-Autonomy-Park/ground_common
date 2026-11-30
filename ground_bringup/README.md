@@ -1,11 +1,11 @@
-# minimal_startup_ground
+# ground_bringup
 This is a meta-package which launches necessary localization and control packages for the ground robots at the UF Autonomy Park
 
 ## Launch Files
 ### robot.launch.py
 Main launch file which accepts all arguments. Propagates namespace throughout child launch files 
 ```
-minimal_startup_ground
+ground_bringup
 └──robot.launch.py
 	├── platform.launch.py
 	├── sensors.launch.py
@@ -54,7 +54,7 @@ Launches [`holonomic_interpreter`](https://github.com/UFL-Autonomy-Park/holonomi
 
 ## Sample Usage
 ```
-ros2 launch minimal_startup_ground robot.launch.py \ 
+ros2 launch ground_bringup robot.launch.py \ 
 	platform:=unitree \
 	model:=go1 \
 	robot_namespace:=go1_158 \
