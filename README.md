@@ -18,6 +18,7 @@ ROS 2 Humble, Ubuntu 22.04. On a robot's Jetson it runs as a part of
 | `ground_cmd_interface` | The robot's position, heading and velocity in the park frame (`autonomy_park/pose`, `twist`, TF) |
 | `holonomic_interpreter` | Park-frame velocity commands to forward speed and yaw rate (`cmd_vel`) |
 | `ground_sign_of_life` | The dead man's switch (`/sign_of_life`) |
+| `ground_teleop` | DualSense velocity commands in the park frame, with a deadman button |
 | `unitree_interfaces` | Unitree drivers (`unitree_velocity_interface`, `unitree_legged_real`, `unitree_msgs`) |
 | `emlid_interface` | Emlid GNSS receiver |
 
@@ -58,3 +59,22 @@ ros2 run ground_sign_of_life sign_of_life
 ```
 
 Ctrl-C stops every robot.
+
+## Teleop
+
+Tested only on the Unitree Go1. **On the lab PC**, with the dead man's
+switch running (above) and the white DualSense plugged in (aero_common's):
+
+```bash
+ros2 launch ground_bringup teleop.launch.py robot:=go1_01
+```
+
+Hold L1 and push the right stick: up is park +x, left is park +y, up to
+0.5 m/s. The robot turns to face the direction it walks. Let go of L1 and it
+stops; teleop then publishes nothing, so an experiment can command the
+robot. Button and axis numbers are in `ground_bringup/param/dualsense.yaml`;
+to check them, watch which entry changes:
+
+```bash
+ros2 topic echo --field buttons /joy
+```

@@ -1,0 +1,23 @@
+# The white DualSense (PS5) controller, as aero_common's. Numbers are
+# joy_node's, with the kernel's hid-playstation driver order (README,
+# "Teleop" says how to check them).
+/**/joy:
+  ros__parameters:
+    deadzone: 0.25
+    autorepeat_rate: 20.0
+    coalesce_interval_ms: 50
+/**/teleop:
+  ros__parameters:
+    # Right stick up/down: park x (up is +x)
+    x_axis: 4
+    # Right stick left/right: park y (left is +y)
+    y_axis: 3
+    # L1: the deadman button; the robot moves only while it is held
+    deadman_button: 4
+    # Full stick; holonomic_interpreter's max_lin_vel
+    velocity_max_mps: 0.5
+    # Held but no joy message for this long (joy_node repeats at 20 Hz): stop
+    joy_timeout_s: 0.25
+    # Zero velocity for this long after stopping, then nothing
+    stop_duration_s: 0.5
+    publish_rate_hz: 20.0
