@@ -8,15 +8,6 @@ from launch import LaunchDescription
 
 def generate_launch_description():
     robot_namespace = LaunchConfiguration("robot_namespace")
-    params_file = LaunchConfiguration("params_file")
-
-    default_param_file = PathJoinSubstitution(
-        [
-            FindPackageShare("ground_bringup"),
-            "param",
-            "holonomic_interpreter.yaml",
-        ]
-    )
 
     return LaunchDescription(
         [
@@ -26,17 +17,17 @@ def generate_launch_description():
                     "Namespace for the specific robot, without a leading slash"
                 ),
             ),
-            DeclareLaunchArgument("params_file", default_value=default_param_file),
+            # autonomy_park/setpoint_velocity/cmd_vel, autonomy_park/pose and
+            # autonomy_park/twist in; cmd_vel out
             Node(
                 package="holonomic_interpreter",
                 executable="holonomic_interpreter_node",
                 namespace=robot_namespace,
                 name="holonomic_interpreter",
-                parameters=[params_file],
-                remappings=[
-                    ("holo_cmd_vel", "cmd_vel_filtered"),
-                    ("odom", "odometry/global"),
-                    ("nonholo_cmd_vel", "cmd_vel"),
+                parameters=[
+                    PathJoinSubstitution(
+                        [FindPackageShare("ground_bringup"), "param", "holonomic_interpreter.yaml"]
+                    )
                 ],
             ),
         ]

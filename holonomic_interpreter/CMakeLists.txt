@@ -8,7 +8,6 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 
@@ -17,7 +16,6 @@ add_executable(holonomic_interpreter_node src/holonomic_interpreter_node.cpp)
 ament_target_dependencies(
   holonomic_interpreter_node
   rclcpp
-  nav_msgs
   geometry_msgs
   tf2
 )
@@ -26,11 +24,6 @@ target_compile_features(holonomic_interpreter_node PUBLIC cxx_std_17)  # Require
 
 install(TARGETS holonomic_interpreter_node
   DESTINATION lib/${PROJECT_NAME}
-)
-
-install(
-  DIRECTORY launch param
-  DESTINATION share/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)

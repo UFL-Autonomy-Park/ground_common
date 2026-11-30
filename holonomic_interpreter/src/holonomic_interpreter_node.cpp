@@ -1,7 +1,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp/qos.hpp"
-#include "nav_msgs/msg/odometry.hpp"
+#include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/twist.hpp"
+#include "geometry_msgs/msg/twist_stamped.hpp"
 
 #include <tf2/LinearMath/Quaternion.h>
 #include <tf2/LinearMath/Matrix3x3.h>
@@ -19,17 +20,21 @@ class HolonomicInterpreter : public rclcpp::Node
     HolonomicInterpreter() : Node("holonomic_interpreter")
     {
       // QoS profile
-      auto sub_qos = rclcpp::QoS(rclcpp::KeepLast(1), rmw_qos_profile_default);
+      auto sub_qos = rclcpp::SensorDataQoS();
 
-      // Subscribers
-      cmd_sub_ = this->create_subscription<geometry_msgs::msg::Twist>("holo_cmd_vel", sub_qos,
+      // Subscribers: a velocity command and the heading, both in the
+      // Autonomy Park frame (ground_cmd_interface), yaw 0 along park +x
+      cmd_sub_ = this->create_subscription<geometry_msgs::msg::TwistStamped>("autonomy_park/setpoint_velocity/cmd_vel", sub_qos,
         std::bind(&HolonomicInterpreter::callback_cmd, this, std::placeholders::_1));
 
-      odom_sub_ = this->create_subscription<nav_msgs::msg::Odometry>("odom", sub_qos,
-        std::bind(&HolonomicInterpreter::callback_odom, this, std::placeholders::_1));
+      pose_sub_ = this->create_subscription<geometry_msgs::msg::PoseStamped>("autonomy_park/pose", sub_qos,
+        std::bind(&HolonomicInterpreter::callback_pose, this, std::placeholders::_1));
 
-      // Publishers
-      cmd_pub_ = this->create_publisher<geometry_msgs::msg::Twist>("nonholo_cmd_vel",10);
+      twist_sub_ = this->create_subscription<geometry_msgs::msg::TwistStamped>("autonomy_park/twist", sub_qos,
+        std::bind(&HolonomicInterpreter::callback_twist, this, std::placeholders::_1));
+
+      // Publishers: forward speed and yaw rate in the robot's body frame
+      cmd_pub_ = this->create_publisher<geometry_msgs::msg::Twist>("cmd_vel",10);
       
       // Desired state
       desired_heading_ = 0;
@@ -51,9 +56,6 @@ class HolonomicInterpreter : public rclcpp::Node
 
       this->declare_parameter("max_lin_vel", 0.5);
       this->get_parameter("max_lin_vel", max_lin_vel_);
-
-      this->declare_parameter("origin_rotation", -0.6021965548550632);
-      this->get_parameter("origin_rotation", origin_rotation_);
 
       this->declare_parameter<std::int64_t>("control_loop_frequency", 100);
       this->get_parameter("control_loop_frequency", control_loop_frequency_);
@@ -82,7 +84,7 @@ class HolonomicInterpreter : public rclcpp::Node
 
       if (safety_check(cmd_epoch_))
       {
-        if (safety_check(odom_epoch_))
+        if (safety_check(pose_epoch_) && safety_check(twist_epoch_))
         {
           auto twist = geometry_msgs::msg::Twist();
 
@@ -111,7 +113,7 @@ class HolonomicInterpreter : public rclcpp::Node
         else
         {
          // RCLCPP_WARN(this->get_logger(), "MISSING: HEADING!");
-         // Publish zeros in here since odom safety check failed
+         // Publish zeros in here since the heading safety check failed
          publish_zeros();
         }
       }
@@ -123,27 +125,24 @@ class HolonomicInterpreter : public rclcpp::Node
       }
     }
 
-    void callback_cmd(const std::shared_ptr<geometry_msgs::msg::Twist> msg)
+    void callback_cmd(const std::shared_ptr<geometry_msgs::msg::TwistStamped> msg)
     {
         cmd_epoch_ = now();
 
-        // RCLCPP_WARN(this->get_logger(), "Got HEADING!");
-        
-        lin_vel_x_ = msg->linear.x;
-        lin_vel_y_ = msg->linear.y;
+        lin_vel_x_ = msg->twist.linear.x;
+        lin_vel_y_ = msg->twist.linear.y;
     }
 
-    void callback_odom(const std::shared_ptr<nav_msgs::msg::Odometry> msg)
+    void callback_pose(const std::shared_ptr<geometry_msgs::msg::PoseStamped> msg)
     {
-      // RCLCPP_WARN(this->get_logger(), "Got IMU!");
-      odom_epoch_ = now();
-      geometry_msgs::msg::Quaternion orientation = msg->pose.pose.orientation;
-      yaw_ = getYawFromQuaternion(orientation);
-      yaw_ = yaw_ - origin_rotation_;
-      // RCLCPP_WARN(this->get_logger(), "Yaw:\t%.2f", yaw_);
+      pose_epoch_ = now();
+      yaw_ = getYawFromQuaternion(msg->pose.orientation);
+    }
 
-      yaw_dot_ = msg->twist.twist.angular.z;
-
+    void callback_twist(const std::shared_ptr<geometry_msgs::msg::TwistStamped> msg)
+    {
+      twist_epoch_ = now();
+      yaw_dot_ = msg->twist.angular.z;
     }
 
     double getYawFromQuaternion(const geometry_msgs::msg::Quaternion &q_msg) {
@@ -191,8 +190,9 @@ class HolonomicInterpreter : public rclcpp::Node
     }
 
     // Subscribers
-    rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_sub_;
-    rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
+    rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr cmd_sub_;
+    rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr pose_sub_;
+    rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr twist_sub_;
 
     // Publishers
     rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr cmd_pub_;
@@ -202,12 +202,12 @@ class HolonomicInterpreter : public rclcpp::Node
     double heading_ki_;
     double heading_kd_;
     double max_lin_vel_;
-    double origin_rotation_;
     std::int64_t control_loop_frequency_;
 
     // Safety checks
     rclcpp::Time cmd_epoch_;
-    rclcpp::Time odom_epoch_;
+    rclcpp::Time pose_epoch_;
+    rclcpp::Time twist_epoch_;
 
     // Desired state
     double lin_vel_x_{0.0};
