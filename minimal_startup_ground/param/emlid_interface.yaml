@@ -1,0 +1,5 @@
+emlid_interface:
+  ros__parameters:
+    baud_rate: 57600
+    emlid_device_path: /dev/emlid
+    timer_callback_frequency: 50
