@@ -150,8 +150,10 @@
     broadcast_cartesian_transform: false
     publish_filtered_gps: true
     use_odometry_yaw: false
+    # The map frame (<namespace>/map): true east, north, up from the park
+    # origin, the datum, set by localization.launch.py from park_frame.yaml
+    # with a yaw of 0 (navsat_transform removes the UTM grid convergence).
+    # Within 6.2 mm of aero_common's tangent plane across the enclosure.
+    # Not use_local_cartesian: robot_localization 3.5.4 still converts each
+    # fix with UTM then, and odometry/gps comes out in UTM coordinates
     wait_for_datum: true
-    datum:
-      - 29.628164
-      - -82.360346
-      - -0.602196554855

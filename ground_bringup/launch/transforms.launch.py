@@ -124,33 +124,6 @@ def make_static_transform_node(
     )
 
 
-# CURRENTLY UNUSED, STORING FOR LATER
-def autonomy_park_transform():
-    return Node(
-        package="tf2_ros",
-        executable="static_transform_publisher",
-        name="static_park_tf_publisher",
-        arguments=[
-            "--x",
-            "368305.0700699703",
-            "--y",
-            "3278357.100811787",
-            "--z",
-            "0.0",
-            "--roll",
-            "0.0",
-            "--pitch",
-            "0.0",
-            "--yaw",
-            "0.0",
-            "--frame-id",
-            "utm",
-            "--child-frame-id",
-            "autonomy_park",
-        ],
-    )
-
-
 def platform_transforms(context):
 
     platform = LaunchConfiguration("platform").perform(context).strip().lower()

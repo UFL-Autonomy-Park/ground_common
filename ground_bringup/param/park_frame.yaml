@@ -1,0 +1,11 @@
+# The Autonomy Park frame (README, "The park frame"), the same as
+# aero_common's: x along the park's long side, rotated origin_rotation_deg
+# clockwise (seen from above) from true east; y along its short side; z up
+# (0 here: ground robots). The only copy on a ground robot: localization.launch.py
+# sets navsat_transform's datum from origin_lat_deg and origin_lon_deg, and
+# ground_cmd_interface rotates odometry/global by origin_rotation_deg.
+/**:
+  ros__parameters:
+    origin_lat_deg: 29.628147
+    origin_lon_deg: -82.360333
+    origin_rotation_deg: 33.83072

@@ -104,6 +104,19 @@ def generate_launch_description():
         }.items(),
     )
 
+    # launch the park-frame conversion (autonomy_park/pose, twist, TF)
+    cmd_interface_launch_path = PathJoinSubstitution(
+        [FindPackageShare("ground_bringup"), "launch", "cmd_interface.launch.py"]
+    )
+    cmd_interface_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            [cmd_interface_launch_path],
+        ),
+        launch_arguments={
+            "robot_namespace": robot_namespace,
+        }.items(),
+    )
+
     # launch holonomic interpreter
     holonomic_interpreter_launch_path = PathJoinSubstitution(
         [
@@ -211,6 +224,7 @@ def generate_launch_description():
             sensors_launch,
             transforms_launch,
             localization_launch,
+            cmd_interface_launch,
             holonomic_interpreter_launch,
         ]
     )
