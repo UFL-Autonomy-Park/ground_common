@@ -33,9 +33,12 @@ MODEL_TRANSFORMS = {
                 0.04502905,
                 0.30829096,
             ),
+            # Upside down, flipped about x (roll), not y: a pitch of pi
+            # is the same flip plus a yaw of pi, and put the heading 180 deg
+            # off (2026-12-01: facing park +x read 180 deg)
             "rpy": (
-                0.0,
                 3.141592653589793,
+                0.0,
                 0.0,
             ),
         },
