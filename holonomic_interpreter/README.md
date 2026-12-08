@@ -41,5 +41,13 @@ parameters and motion-shaper tests come from the former standalone SITL
 package. The default hardware mode continues to use the stamped park-frame
 topics and PD control described above.
 
+## Licenses
+
+The [MIT license](LICENSE) applies to the original simulation code in
+`src/motion_shaper.hpp` and `src/sim_motion_interpreter.hpp`, the simulation
+launch and parameter files, and `test/test_motion_shaper.cpp`. The existing
+interpreter source and its modifications use the repository's
+[MPL-2.0 license](../LICENSE).
+
 ## TO-DO:
 - Add integral term in controller
