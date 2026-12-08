@@ -3,6 +3,7 @@
 #include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/twist.hpp"
 #include "geometry_msgs/msg/twist_stamped.hpp"
+#include "sim_motion_interpreter.hpp"
 
 #include <tf2/LinearMath/Quaternion.h>
 #include <tf2/LinearMath/Matrix3x3.h>
@@ -19,6 +20,12 @@ class HolonomicInterpreter : public rclcpp::Node
   public:
     HolonomicInterpreter() : Node("holonomic_interpreter")
     {
+      if (declare_parameter("simulation_mode", false))
+      {
+        sim_motion_ = std::make_unique<SimMotionInterpreter>(*this);
+        return;
+      }
+
       // QoS profile
       auto sub_qos = rclcpp::SensorDataQoS();
 
@@ -188,6 +195,8 @@ class HolonomicInterpreter : public rclcpp::Node
       // Send zero command to robot
       cmd_pub_->publish(zero_twist);
     }
+
+    std::unique_ptr<SimMotionInterpreter> sim_motion_;
 
     // Subscribers
     rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr cmd_sub_;

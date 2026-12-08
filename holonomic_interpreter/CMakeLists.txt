@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 
 add_executable(holonomic_interpreter_node src/holonomic_interpreter_node.cpp)
@@ -17,6 +18,7 @@ ament_target_dependencies(
   holonomic_interpreter_node
   rclcpp
   geometry_msgs
+  nav_msgs
   tf2
 )
 
@@ -26,7 +28,13 @@ install(TARGETS holonomic_interpreter_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
+install(DIRECTORY launch param DESTINATION share/${PROJECT_NAME})
+
 if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_motion_shaper test/test_motion_shaper.cpp)
+  target_include_directories(test_motion_shaper PRIVATE src)
+  target_compile_features(test_motion_shaper PUBLIC cxx_std_17)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
   # comment the line when a copyright and license is added to all source files
